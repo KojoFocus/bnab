@@ -61,7 +61,6 @@
 
   /* cards */
   --grid-gap: 12px;
-  --grid-height: auto;
   --card-row: auto;
   --card-title: 18px;
   --card-sub: 14px;
@@ -91,7 +90,6 @@
     --btn-fs: 14px;
 
     --grid-gap: 16px;
-    --grid-height: 577px;
     --card-row: 280px;
     --card-title: 20px;
   }
@@ -150,7 +148,6 @@
     --btn-fs: 16px;
 
     --grid-gap: 24px;
-    --grid-height: 720px;
     --card-row: 348px;
     --card-title: 22px;
   }
@@ -675,20 +672,6 @@ a {
   .tab--active::after {
     left: 28px;
     right: 28px;
-  }
-}
-
-.cards {
-  display: grid;
-  gap: var(--grid-gap);
-}
-@media screen and (min-width: 721px) {
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    height: var(--grid-height);
-  }
-  .card--lead {
-    grid-column: span 2;
   }
 }
 
@@ -1250,18 +1233,18 @@ a {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 260px;
+  min-height: 240px;
   overflow: hidden;
   background: var(--surface);
 }
 @media screen and (min-width: 901px) {
   .page-header {
-    min-height: 340px;
+    min-height: 300px;
   }
 }
 @media screen and (min-width: 1441px) {
   .page-header {
-    min-height: 400px;
+    min-height: 360px;
   }
 }
 
@@ -1282,20 +1265,22 @@ a {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    var(--surface) 0%,
-    rgba(250, 249, 247, 0.88) 26%,
-    rgba(250, 249, 247, 0) 62%
-  );
+      180deg,
+      var(--surface) 0%,
+      rgba(250, 249, 247, 0.86) 24%,
+      rgba(250, 249, 247, 0) 58%
+    ),
+    linear-gradient(0deg, var(--surface) 0%, rgba(250, 249, 247, 0) 22%);
 }
 @media screen and (min-width: 901px) {
   .page-header__feather {
     background: linear-gradient(
-      90deg,
-      var(--surface) 0%,
-      rgba(250, 249, 247, 0.75) 14%,
-      rgba(250, 249, 247, 0) 34%
-    );
+        90deg,
+        var(--surface) 0%,
+        rgba(250, 249, 247, 0.55) 8%,
+        rgba(250, 249, 247, 0) 24%
+      ),
+      linear-gradient(0deg, var(--surface) 0%, rgba(250, 249, 247, 0) 26%);
   }
 }
 
@@ -1414,4 +1399,113 @@ a {
 .site-footer__tagline {
   font-size: 14px;
   color: rgba(250, 249, 247, 0.6);
+}
+
+/* The page header already carries generous internal padding; a full section
+   gap under it just opened a hole. */
+.page-header + .section {
+  padding-top: calc(var(--section-pad) * 0.62);
+}
+
+/* ==========================================================================
+   REFINEMENTS
+   ========================================================================== */
+
+/* Hairline under the sticky header so content scrolls beneath an edge rather
+   than into nothing. */
+.site-header {
+  box-shadow: 0 1px 0 var(--line);
+}
+
+/* Surfaces get a hairline and a small lift. Fill alone reads flat against a
+   warm page; the border is what makes an edge legible at low contrast. */
+.service,
+.card,
+.project__media {
+  border: 1px solid var(--line);
+}
+.service,
+.card {
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+.service:hover,
+.card:hover {
+  border-color: var(--track);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(26, 25, 23, 0.06);
+}
+.project {
+  display: block;
+}
+.project__media {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.project:hover .project__media {
+  border-color: var(--track);
+  box-shadow: 0 10px 28px rgba(26, 25, 23, 0.06);
+}
+
+.btn {
+  transition: background-color 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+.btn:hover {
+  opacity: 1;
+  background: #2f2d29;
+  box-shadow: 0 6px 16px rgba(26, 25, 23, 0.14);
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Left-aligned group heads with a rule — a centred title between every group
+   competes with the page title and stacks three centred blocks in a row. */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: var(--title-gap);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.section-head__title {
+  font-size: var(--title-size);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.section-head__count {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Stats read as a specification block, divided rather than floating. */
+.stat {
+  padding: 4px 8px;
+}
+@media screen and (min-width: 721px) {
+  .stat + .stat {
+    border-left: 1px solid var(--line);
+  }
+}
+.stat__value {
+  font-variant-numeric: tabular-nums;
+}
+.stat__label {
+  letter-spacing: 0.02em;
+}
+
+/* Leader initials get the brand mark's weight without borrowing its colour. */
+.leader__avatar {
+  border: 1px solid var(--line);
+}
+
+/* Consecutive groups on an index page: the group head's rule already
+   separates them, so a second full section gap is dead air. */
+.section--stacked {
+  padding-top: 0;
 }

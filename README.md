@@ -154,6 +154,23 @@ clean sky / wall / tarmac across the left third) before the real shoot; once
 that lands, `--media-left` can go back toward 0 and the feather can be dialled
 right down.
 
+## Interior page headers
+
+Same photo-column idea as the hero, but the header is short, so its bottom
+edge is visible where the hero's never is. `.page-header__feather` therefore
+layers two gradients: the inner-edge blend, and a **bottom dissolve** so the
+photograph fades into the section below instead of stopping on a hard
+horizon.
+
+The inner blend is also tighter than the hero's — opaque to 8% and clear by
+24%, against the hero's 14%/34%. The copy sits entirely left of the image box
+on these pages, so a wide wash was fogging a fifth of the photo for no reason.
+
+Index pages group with `.section-head` — a left-aligned title, a hairline rule
+and a count — rather than a centred `.section-title` per group. Three centred
+headings stacked down a page compete with the page title instead of dividing
+under it.
+
 ## Routing
 
 Nav and Footer live in `app/layout.js`, so every route carries them. Each line
