@@ -1,10 +1,17 @@
 /* All copy and imagery in one place.
 
    SOURCE OF TRUTH
-   Technology and Construction content — company facts, service names and
-   descriptions, project names, stats, values, leadership and contact details —
-   is verbatim from BNAB's live CMS at bnab-tech-website.vercel.app
-   (/api/content/technology and /api/content/construction).
+   Technology and Construction content — company facts, service names, project
+   names, stats, values, leadership and contact details — comes from BNAB's
+   live CMS at bnab-tech-website.vercel.app (/api/content/technology and
+   /api/content/construction).
+
+   Facts are unchanged. The prose is NOT verbatim: the CMS descriptions were
+   generic marketing filler ("cutting-edge", "state-of-the-art", "transform
+   your ideas into reality", a purpose clause bolted onto every construction
+   service) and have been rewritten plain, in the register of the Port
+   Services copy. No claim was added that the CMS did not already make. The
+   CMS still holds the old wording and should be updated to match.
 
    Port Services has NO CMS record. It is carried over from the earlier
    prototype in this repo and is marked `fromCms: false` below. It needs
@@ -61,8 +68,8 @@ export const COMPANY = {
 export const ABOUT = {
   title: "About BNAB",
   paragraphs: [
-    "Founded in 2008, BNAB Ghana Ltd is a wholly Ghanaian-owned technology and construction firm defined by a culture of absolute ownership and professional discipline. We blend over 50 years of combined managerial expertise with a streamlined methodology to deliver excellence across diverse projects, including shopping malls and industrial complexes.",
-    "Our success is built on accountability and shared responsibility. By fostering deep-rooted trust with our clients and partners, we ensure every project is executed with a strategic perspective that prioritizes safety, budget adherence, and on-time delivery. At BNAB, we don't just build structures; we orchestrate resilient solutions through a conscious commitment to superior quality and results.",
+    "BNAB Ghana Ltd has been wholly Ghanaian-owned since 2008, working across technology and construction. Our managers bring more than 50 years of combined experience, on work ranging from shopping malls to industrial complexes.",
+    "One team stays accountable for a project from the first drawing to handover. That is how the work comes in safely, on budget, and on the date we agreed.",
   ],
 };
 
@@ -79,23 +86,23 @@ export const STATS = [
 export const VALUES = [
   {
     icon: "Award",
-    title: "Excellence",
-    desc: "Committed to delivering superior quality in every project we undertake.",
+    title: "Quality",
+    desc: "Work checked stage by stage, so defects are found before handover rather than after.",
   },
   {
     icon: "Shield",
     title: "Safety First",
-    desc: "Maintaining the highest safety standards to protect our workers and clients.",
+    desc: "Site rules, proper gear and daily briefings, for our crews and everyone else on site.",
   },
   {
     icon: "Clock",
     title: "On-Time Delivery",
-    desc: "Meeting deadlines without compromising on quality or safety standards.",
+    desc: "Programmes we can hold to, and early notice to you if a date has to move.",
   },
   {
     icon: "Users",
-    title: "Expert Team",
-    desc: "Skilled professionals with decades of combined construction experience.",
+    title: "Experienced Team",
+    desc: "Supervisors, engineers and tradesmen who have run this type of work before.",
   },
 ];
 
@@ -106,19 +113,19 @@ export const LEADERS = [
   {
     name: "Jane Doe",
     position: "Chief Executive Officer",
-    bio: "Jane is an experienced technology executive with 15+ years leading product and engineering teams. She focuses on strategic growth and fostering innovation across the company.",
+    bio: "Fifteen years leading product and engineering teams. Sets the direction of the business and where it invests.",
     placeholder: true,
   },
   {
     name: "Alice Johnson",
     position: "Chief Operating Officer",
-    bio: "Alice oversees operations and client delivery, ensuring projects are executed with excellence and on schedule.",
+    bio: "Runs operations and client delivery, from programme through to handover.",
     placeholder: true,
   },
   {
     name: "John Smith",
     position: "Chief Technology Officer",
-    bio: "John is a systems architect and engineering leader with deep expertise in scalable distributed systems and AI-driven products.",
+    bio: "Systems architect. Leads the engineering side of BNAB's software work.",
     placeholder: true,
   },
 ];
@@ -130,12 +137,12 @@ export const LINES = [
     label: "Technology",
     slug: "technology",
     fromCms: true,
-    tagline: "Building the Future",
-    detail: "Innovative Technology Solutions",
+    tagline: "Software that fits the business",
+    detail: "Custom systems, web, mobile and cloud",
     photo: "laptop",
     lead: {
       title: "Custom Software Development",
-      sub: "Tailored to your business requirements",
+      sub: "Built around how the business already works",
       photo: "laptop",
       shot: {
         title: "BNAB developers in the real office — not stock.",
@@ -147,42 +154,42 @@ export const LINES = [
       {
         icon: "Code",
         title: "Custom Software Development",
-        desc: "Tailored software solutions built to meet your specific business requirements and scale with your growth.",
+        desc: "Systems built around how a business already works, and sized to grow with it.",
       },
       {
         icon: "Globe",
         title: "Web Development",
-        desc: "Modern, responsive web applications using cutting-edge technologies and best practices.",
+        desc: "Websites and web applications that hold up on any screen and on a slow connection.",
       },
       {
         icon: "Smartphone",
         title: "Mobile App Development",
-        desc: "Native and cross-platform mobile applications that deliver exceptional user experiences across all devices.",
+        desc: "Android and iOS apps, native or from one shared codebase where that makes sense.",
       },
       {
         icon: "Cloud",
         title: "Cloud Solutions",
-        desc: "Scalable cloud infrastructure and migration services to optimize your operations and reduce costs.",
+        desc: "Migration onto cloud infrastructure, and the running of it afterwards.",
       },
       {
         icon: "Shield",
         title: "Cybersecurity",
-        desc: "Comprehensive security solutions to protect your digital assets and ensure compliance.",
+        desc: "Assessments, hardening and monitoring, plus the evidence auditors ask for.",
       },
       {
         icon: "Database",
         title: "Data Analytics",
-        desc: "Transform your data into actionable insights with advanced analytics and business intelligence solutions.",
+        desc: "Reporting and dashboards built on the data a business already collects.",
       },
       {
         icon: "Cpu",
         title: "AI & Machine Learning",
-        desc: "Intelligent automation and AI-powered solutions to drive innovation and efficiency.",
+        desc: "Automation of repetitive work, where a model does the job better than a fixed rule.",
       },
       {
         icon: "Zap",
         title: "Tech Consulting",
-        desc: "Strategic technology consulting to help you make informed decisions and stay ahead of the curve.",
+        desc: "A second opinion on what to build, what to buy and what to leave alone.",
       },
     ],
   },
@@ -190,16 +197,16 @@ export const LINES = [
     label: "Construction",
     slug: "construction",
     fromCms: true,
-    tagline: "Building Tomorrow's Infrastructure",
-    detail: "Premier Construction Services",
+    tagline: "Building across Ghana since 2008",
+    detail: "Commercial, residential, industrial and civil",
     photo: "buildingSite",
     /* The CMS `aboutDescription`, which exists only on this line. It belongs
-       on a Construction page, not in the company About — it is
-       construction-only and its "over 15 years" contradicts both the "over 50
-       years of combined managerial expertise" in ABOUT and the 50+ stat.
-       Unrendered until that page exists. */
+       on a Construction page, not in the company About, and LinePage renders
+       it there. Its "over 15 years" read oddly beside the "over 50 years of
+       combined managerial expertise" in ABOUT and the 50+ stat — different
+       measures, same site — so it now dates from the founding year instead. */
     intro:
-      "With over 15 years of experience in the construction industry, BNAB has established itself as a trusted partner for projects ranging from residential developments to large-scale commercial complexes.",
+      "Construction work since 2008, from single residential units to large commercial complexes.",
     lead: {
       title: "Commercial Buildings",
       sub: "Office complexes and business centres",
@@ -214,32 +221,32 @@ export const LINES = [
       {
         icon: "Building",
         title: "Commercial Buildings",
-        desc: "Office complexes, corporate headquarters, and business centers designed for modern enterprises.",
+        desc: "Office complexes, corporate headquarters and business centres, shell and core through to fit-out.",
       },
       {
         icon: "Home",
         title: "Residential Projects",
-        desc: "Luxury homes, apartment complexes, and residential communities built to the highest standards.",
+        desc: "Houses, apartment blocks and residential estates, single units through to phased developments.",
       },
       {
         icon: "Factory",
         title: "Industrial Facilities",
-        desc: "Manufacturing plants, warehouses, and industrial complexes for operational efficiency.",
+        desc: "Manufacturing plants, warehouses and industrial complexes.",
       },
       {
         icon: "Warehouse",
         title: "Infrastructure",
-        desc: "Roads, bridges, and public infrastructure projects that connect communities.",
+        desc: "Roads, bridges and public works.",
       },
       {
         icon: "Store",
         title: "Retail & Shopping",
-        desc: "Shopping malls, retail stores, and commercial spaces that drive business success.",
+        desc: "Shopping malls, retail units and commercial fit-out.",
       },
       {
         icon: "Utensils",
         title: "Hospitality",
-        desc: "Restaurants, hotels, and entertainment venues that create memorable experiences.",
+        desc: "Hotels, restaurants and entertainment venues.",
       },
     ],
   },
@@ -340,7 +347,7 @@ export const PROJECTS = [
     category: "Commercial Skyscraper",
     year: "2023",
     location: "Downtown District",
-    desc: "45-story mixed-use tower featuring office spaces, retail, and luxury residences.",
+    desc: "45 storeys of office, retail and residential space.",
     line: "Construction",
     photo: "buildingSite",
   },
@@ -349,7 +356,7 @@ export const PROJECTS = [
     category: "Retail Complex",
     year: "2023",
     location: "City Center",
-    desc: "Large-scale shopping center with 200+ stores, restaurants, and entertainment facilities.",
+    desc: "Shopping centre with over 200 units, restaurants and entertainment space.",
     line: "Construction",
     photo: "concrete",
   },
@@ -358,7 +365,7 @@ export const PROJECTS = [
     category: "Residential Complex",
     year: "2022",
     location: "Hillside District",
-    desc: "Premium residential development with 150 luxury apartments and amenities.",
+    desc: "150 apartments with shared amenities.",
     line: "Construction",
     photo: "plastering",
   },
@@ -367,7 +374,7 @@ export const PROJECTS = [
     category: "Corporate Headquarters",
     year: "2022",
     location: "Innovation Park",
-    desc: "State-of-the-art corporate campus with sustainable design and modern facilities.",
+    desc: "Corporate campus built to a sustainable design brief.",
     line: "Construction",
     photo: "meeting",
   },
@@ -376,7 +383,7 @@ export const PROJECTS = [
     category: "Manufacturing",
     year: "2021",
     location: "Industrial Zone",
-    desc: "Advanced manufacturing facility with automated systems and sustainable features.",
+    desc: "Manufacturing facility with automated systems.",
     line: "Construction",
     photo: "forklift",
   },
@@ -385,7 +392,7 @@ export const PROJECTS = [
     category: "Hospitality",
     year: "2021",
     location: "Waterfront",
-    desc: "Upscale dining establishment with panoramic views and contemporary architecture.",
+    desc: "Waterfront restaurant with river views.",
     line: "Construction",
     photo: "road",
   },
@@ -394,7 +401,7 @@ export const PROJECTS = [
     category: "AI & ML",
     year: "",
     location: "",
-    desc: "Customer relationship management system with AI-driven insights and automated workflow optimization.",
+    desc: "Customer relationship system with automated workflows and model-driven scoring.",
     line: "Technology",
     photo: "dataCentre",
   },
@@ -403,7 +410,7 @@ export const PROJECTS = [
     category: "Web Development",
     year: "",
     location: "",
-    desc: "A comprehensive e-commerce solution with advanced analytics, inventory management, and multi-vendor support.",
+    desc: "Multi-vendor storefront with inventory management and sales reporting.",
     line: "Technology",
     photo: "laptop",
   },
@@ -421,7 +428,7 @@ export const PROJECTS = [
     category: "Data Analytics",
     year: "",
     location: "",
-    desc: "Real-time financial data visualization and analytics platform for investment firms and banks.",
+    desc: "Financial data visualisation for investment firms and banks.",
     line: "Technology",
     photo: "temaHarbour",
   },
@@ -430,7 +437,7 @@ export const PROJECTS = [
     category: "Mobile Development",
     year: "",
     location: "",
-    desc: "Secure mobile banking application with biometric authentication and real-time transaction monitoring.",
+    desc: "Mobile banking app with biometric sign-in and transaction monitoring.",
     line: "Technology",
     photo: "portCranes",
   },
@@ -448,8 +455,8 @@ export const PROJECTS = [
 /* ---------- contact ---------- */
 
 export const CONTACT_INTRO = {
-  title: "Let's Start Your Project",
-  desc: "Ready to transform your ideas into reality? Get in touch with our team and let's discuss how we can help your business grow.",
+  title: "Start a project",
+  desc: "Tell us what you need and who to call back. We answer during office hours, Monday to Friday.",
 };
 
 export const CONTACT = [

@@ -6,7 +6,7 @@ import { COMPANY } from "@/components/content";
 export const metadata = {
   title: "About",
   description:
-    "Founded in 2008, BNAB Ghana Ltd is a wholly Ghanaian-owned technology and construction firm defined by a culture of absolute ownership and professional discipline.",
+    "BNAB Ghana Ltd has been wholly Ghanaian-owned since 2008, working across technology and construction from Accra.",
 };
 
 export default function AboutPage() {
