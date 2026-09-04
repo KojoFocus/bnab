@@ -52,7 +52,7 @@ export const COMPANY = {
   legalName: "BNAB Ghana Ltd",
   founded: 2008,
   email: "info@bnabgh.com",
-  phone: "+233 20 000 1117",
+  phones: ["+233 24 111 1122", "+233 24 222 2231"],
   addressLines: [
     "BNAB Ghana Ltd",
     "5 Nii Ashong Mlitse Avenue",
@@ -461,7 +461,7 @@ export const CONTACT_INTRO = {
 
 export const CONTACT = [
   { icon: "mail", title: "Email us", desc: COMPANY.email },
-  { icon: "phone", title: "Call us", desc: COMPANY.phone },
+  { icon: "phone", title: "Call us", desc: COMPANY.phones.join(" · ") },
   { icon: "pin", title: "Visit us", desc: "Adjiringanor, Accra" },
   {
     icon: "clock",

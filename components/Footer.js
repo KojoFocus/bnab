@@ -49,9 +49,11 @@ export default function Footer() {
             ))}
           </address>
           <div className="site-footer__contact">
-            <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}>
-              {COMPANY.phone}
-            </a>
+            {COMPANY.phones.map((num) => (
+              <a href={`tel:${num.replace(/\s/g, "")}`} key={num}>
+                {num}
+              </a>
+            ))}
             <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             <span>
               Mon-Fri {COMPANY.hoursWeekday} · Sat-Sun {COMPANY.hoursWeekend}

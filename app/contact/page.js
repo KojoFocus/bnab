@@ -4,7 +4,7 @@ import { COMPANY, CONTACT_INTRO } from "@/components/content";
 
 export const metadata = {
   title: "Contact",
-  description: `Reach BNAB Ghana Ltd at ${COMPANY.email} or ${COMPANY.phone}, Adjiringanor, Accra.`,
+  description: `Reach BNAB Ghana Ltd at ${COMPANY.email} or ${COMPANY.phones[0]}, Adjiringanor, Accra.`,
 };
 
 export default function ContactPage() {
@@ -34,11 +34,11 @@ export default function ContactPage() {
             <p className="contact-detail__line">
               <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </p>
-            <p className="contact-detail__line">
-              <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}>
-                {COMPANY.phone}
-              </a>
-            </p>
+            {COMPANY.phones.map((num) => (
+              <p className="contact-detail__line" key={num}>
+                <a href={`tel:${num.replace(/\s/g, "")}`}>{num}</a>
+              </p>
+            ))}
           </div>
           <div>
             <h2 className="contact-detail__title">Hours</h2>
