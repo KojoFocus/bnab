@@ -151,9 +151,9 @@ December 2026**: services, projects, clients, leadership, figures and
 departmental emails. The wording is plainer than the brochure's, but it should
 never claim more than the brochure does.
 
-Three things are carried over from earlier versions of the site and are not in
-the brochure: the Adjiringanor street address, the office hours and the
-+233 24 222 2231 number.
+Three things are not in the brochure. BNAB supplied the Adjiringanor street
+address in December 2026. The office hours and the +233 24 222 2231 number are
+carried over from earlier versions of the site.
 
 The old CMS (`bnab-tech-website.vercel.app`) is **no longer a source**. Its
 leaders (Jane Doe, John Smith, Alice Johnson), its twelve projects and its

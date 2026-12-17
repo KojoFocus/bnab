@@ -5,9 +5,9 @@
    leadership, figures and departmental emails all come from it. The wording
    here is plainer than the brochure's, but no claim goes further than it does.
 
-   Not in the brochure, carried over from earlier versions of this site: the
-   Adjiringanor street address, the office hours and the +233 24 222 2231
-   number.
+   Not in the brochure: the Adjiringanor street address, which BNAB supplied
+   in December 2026, and the office hours and the +233 24 222 2231 number,
+   carried over from earlier versions of this site.
 
    The old CMS (bnab-tech-website.vercel.app) is no longer a source. Its
    leaders, projects and client figures were filler. Don't copy from it. */
@@ -146,9 +146,9 @@ export const COMPANY = {
   phones: ["+233 30 250 7641", "+233 24 111 1122", "+233 24 222 2231"],
   addressLines: [
     "BNAB Ghana Ltd",
-    "5 Nii Ashong Mlitse Avenue",
-    "Adjiringanor, Accra",
-    "Ghana",
+    "26 Nii Ashong Mlitse Avenue",
+    "Adjiringanor - Accra",
+    "Ghana - West Africa",
   ],
   postalLines: ["P. O. Box KA 30661", "Kotoka International Airport", "Accra, Ghana"],
   hoursWeekday: "8:00 AM - 5:00 PM",
