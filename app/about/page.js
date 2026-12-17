@@ -6,7 +6,7 @@ import { COMPANY } from "@/components/content";
 export const metadata = {
   title: "About",
   description:
-    "BNAB Ghana Ltd has been wholly Ghanaian-owned since 2008, working across technology and construction from Accra.",
+    "Who BNAB Ghana Ltd is, what we have built since 2008, and the five people who lead the company.",
 };
 
 export default function AboutPage() {
@@ -15,10 +15,10 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title={COMPANY.legalName}
-        description={`Wholly Ghanaian-owned technology and construction, since ${COMPANY.founded}.`}
-        image="meeting"
+        description={`A Ghanaian construction company, working since ${COMPANY.founded}.`}
+        image="trunkLoader"
       />
-      <About showTitle={false} />
+      <About />
       <Leadership />
     </>
   );

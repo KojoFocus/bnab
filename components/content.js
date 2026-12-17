@@ -1,50 +1,139 @@
 /* All copy and imagery in one place.
 
    SOURCE OF TRUTH
-   Technology and Construction content — company facts, service names, project
-   names, stats, values, leadership and contact details — comes from BNAB's
-   live CMS at bnab-tech-website.vercel.app (/api/content/technology and
-   /api/content/construction).
+   The BNAB company brochure, December 2026. Services, projects, clients,
+   leadership, figures and departmental emails all come from it. The wording
+   here is plainer than the brochure's, but no claim goes further than it does.
 
-   Facts are unchanged. The prose is NOT verbatim: the CMS descriptions were
-   generic marketing filler ("cutting-edge", "state-of-the-art", "transform
-   your ideas into reality", a purpose clause bolted onto every construction
-   service) and have been rewritten plain, in the register of the Port
-   Services copy. No claim was added that the CMS did not already make. The
-   CMS still holds the old wording and should be updated to match.
+   Not in the brochure, carried over from earlier versions of this site: the
+   Adjiringanor street address, the office hours and the +233 24 222 2231
+   number.
 
-   Port Services has NO CMS record. It is carried over from the earlier
-   prototype in this repo and is marked `fromCms: false` below. It needs
-   confirming and, ideally, adding to the CMS so all three lines have one
-   source.
+   The old CMS (bnab-tech-website.vercel.app) is no longer a source. Its
+   leaders, projects and client figures were filler. Don't copy from it. */
 
-   Photography is still freely licensed Wikimedia stand-ins, NOT BNAB's own
-   work. `shot` is the brief for the photograph that replaces each one — kept
-   for the shoot, deliberately not rendered. Some images repeat across
-   projects; there are 12 stand-ins for 12 projects plus service cards. */
+/* ---------- photography ----------
 
-const img = (file, width) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(
-    file.replace(/ /g, "_")
-  )}?width=${width}`;
+   Everything in public/photos is BNAB's own, lifted from the brochure PDF at
+   about 720px wide (the Odawna visuals are nearer 450px). Swap in the original
+   files under the same names when they turn up.
+
+   `focus` is the CSS object-position: most of the site photos are portrait, so
+   a centred crop would lose the subject.
+
+   The two `stock-` images are NOT BNAB's work. The brochure has no IT or port
+   photography, so these are Wikimedia photos under CC BY-SA 3.0, which
+   requires the credit given in PHOTO_CREDITS and shown on /privacy. `shot` is
+   the brief for the photograph that replaces each one; when it does, drop the
+   credit too. */
 
 export const PHOTOS = {
-  buildingSite: "A modern building under construction.jpg",
-  concrete: "A construction site with concrete structures.jpg",
-  road: "Construction of a road in Tamale Airport (Northern Ghana) 01.jpg",
-  plastering: "A construction worker plastering a house 01.jpg",
-  dataCentre: "BalticServers data center.jpg",
-  laptop: "Business professional working on laptop in a bright office space.jpg",
-  network:
-    "North Central Telephone Cooperative Rural Broadband keeps TN and KY High-Speed - RUS (20180927-RD-LSC-0933).jpg",
-  meeting: "HUB Ashdod accelerator meeting room at Kivunim Youth Centre.jpg",
-  temaTerminal: "Containerterminal in Tema, Ghana.jpg",
-  temaHarbour: "Industrial Hub of Tema Harbour.jpg",
-  portCranes: "Container cranes at the Port of Oakland-.jpg",
-  forklift: "Container loading with forklift at warehouse in Thailand.jpg",
+  swedruJunction: {
+    src: "/photos/swedru-patched-junction.jpg",
+    alt: "Freshly patched potholes on a busy street in Swedru",
+    focus: "50% 70%",
+  },
+  swedruAsphalt: {
+    src: "/photos/swedru-fresh-asphalt.jpg",
+    alt: "New asphalt laid along a roadside in Swedru",
+    focus: "50% 25%",
+  },
+  swedruCrew: {
+    src: "/photos/swedru-crew.jpg",
+    alt: "BNAB road crew compacting a pothole repair in Swedru",
+    focus: "50% 55%",
+  },
+  swedruRoadside: {
+    src: "/photos/swedru-roadside.jpg",
+    alt: "A resurfaced strip of road marked off with traffic cones",
+    focus: "50% 45%",
+  },
+  trunkLoader: {
+    src: "/photos/trunk-road-loader.jpg",
+    alt: "Wheel loader moving road aggregate",
+    focus: "50% 35%",
+  },
+  trunkGrader: {
+    src: "/photos/trunk-road-grader.jpg",
+    alt: "Motor grader levelling a laterite road",
+    focus: "50% 22%",
+  },
+  trunkTipper: {
+    src: "/photos/trunk-road-tipper.jpg",
+    alt: "Tipper truck and crew surfacing a trunk road",
+    focus: "50% 18%",
+  },
+  trunkBitumen: {
+    src: "/photos/trunk-road-bitumen.jpg",
+    alt: "Tanker and tipper truck on a newly surfaced trunk road",
+    focus: "50% 35%",
+  },
+  housingRoad: {
+    src: "/photos/housing-access-road.jpg",
+    alt: "Access road through a residential estate",
+  },
+  housingWall: {
+    src: "/photos/housing-boundary-wall.jpg",
+    alt: "Boundary wall and paved walkway on a housing estate",
+  },
+  housingGate: {
+    src: "/photos/housing-gatehouse.jpg",
+    alt: "House with a gated entrance",
+    focus: "50% 75%",
+  },
+  housingStreet: {
+    src: "/photos/housing-estate-street.jpg",
+    alt: "Street of two-storey houses on an estate",
+    focus: "50% 60%",
+  },
+  odawnaFrontage: {
+    src: "/photos/odawna-visual-frontage.jpg",
+    alt: "Design visual of the new Odawna Market frontage",
+  },
+  odawnaInterior: {
+    src: "/photos/odawna-visual-interior.jpg",
+    alt: "Design visual of the market hall interior",
+  },
+  odawnaOverview: {
+    src: "/photos/odawna-visual-overview.jpg",
+    alt: "Design visual of the whole Odawna site",
+  },
+  odawnaAerialCircle: {
+    src: "/photos/odawna-aerial-circle.jpg",
+    alt: "Aerial photograph of Odawna, Accra",
+  },
+
+  dataCentre: {
+    src: "/photos/stock-server-racks.jpg",
+    alt: "",
+    shot: "BNAB engineers installing or configuring equipment on a real job. Subject in the right third, window light.",
+  },
+  portTerminal: {
+    src: "/photos/stock-container-terminal.jpg",
+    alt: "",
+    shot: "BNAB's own dock crew at work. Subject in the right third, overcast light, safety gear on.",
+  },
 };
 
-export const photo = (key, width = 800) => img(PHOTOS[key], width);
+export const PHOTO_CREDITS = [
+  {
+    title: "BalticServers data center",
+    author: "BalticServers.com",
+    source: "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+  },
+  {
+    title: "Containerterminal in Tema, Ghana",
+    author: "SteKrueBe",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Containerterminal_in_Tema,_Ghana.jpg",
+  },
+];
+
+/* Spread onto an <img>. Pass alt="" after it where the photo is decorative. */
+export const photo = (key) => {
+  const { src, alt, focus } = PHOTOS[key];
+  return { src, alt, style: focus ? { objectPosition: focus } : undefined };
+};
 
 /* ---------- company ---------- */
 
@@ -52,441 +141,311 @@ export const COMPANY = {
   legalName: "BNAB Ghana Ltd",
   founded: 2008,
   email: "info@bnabgh.com",
-  phones: ["+233 24 111 1122", "+233 24 222 2231"],
+  salesEmail: "sales@bnabgh.com",
+  /* Office line first: it is the one shown where there is room for only one. */
+  phones: ["+233 30 250 7641", "+233 24 111 1122", "+233 24 222 2231"],
   addressLines: [
     "BNAB Ghana Ltd",
     "5 Nii Ashong Mlitse Avenue",
-    "Adjiringanor - Accra",
-    "Ghana - West Africa",
+    "Adjiringanor, Accra",
+    "Ghana",
   ],
+  postalLines: ["P. O. Box KA 30661", "Kotoka International Airport", "Accra, Ghana"],
   hoursWeekday: "8:00 AM - 5:00 PM",
   hoursWeekend: "Closed",
 };
 
+/* BNAB's accounts haven't been supplied, so the footer shows no social icons.
+   Add entries as { label, href }, where label is LinkedIn, Facebook, Instagram
+   or X, and the matching icons appear. */
+export const SOCIAL = [];
+
 /* ---------- about ---------- */
 
+/* The homepage shows the first paragraph, /about shows both. */
 export const ABOUT = {
   title: "About BNAB",
   paragraphs: [
-    "BNAB Ghana Ltd has been wholly Ghanaian-owned since 2008, working across technology and construction. Our managers bring more than 50 years of combined experience, on work ranging from shopping malls to industrial complexes.",
-    "One team stays accountable for a project from the first drawing to handover. That is how the work comes in safely, on budget, and on the date we agreed.",
+    "BNAB is a privately owned Ghanaian company that has been in construction since 2008. We build and repair roads, put up and renovate buildings, develop markets, and look after them once they are in use. We also provide IT services, port labour, training and project management.",
+    "Our crews stay on site while the work is running, so routine jobs get done on time and urgent ones are dealt with quickly. Ultimately, we believe that people do business with people, and we try to be clear with ours from the first phone call to the day we hand over.",
   ],
 };
 
-/* The CMS carries two conflicting sets: the construction hero claims
-   500+ projects / 15+ years / 200+ team, while BOTH about sections agree on
-   the figures below. Using the pair that agrees. Needs resolving at source. */
 export const STATS = [
-  { label: "Happy Clients", value: "290+" },
-  { label: "Projects Completed", value: "300+" },
-  { label: "Years Experience", value: "50+" },
-  { label: "Success Rate", value: "100%" },
+  { label: "Year we started", value: String(COMPANY.founded) },
+  { label: "Value of completed projects", value: "$50M+" },
+  { label: "Years of combined leadership experience", value: "100+" },
+];
+
+export const DIRECTION = [
+  {
+    title: "Our mission",
+    desc: "To build lasting relationships with our clients and partners by being open and reliable, and to build infrastructure good enough to help communities and their economies grow.",
+  },
+  {
+    title: "Our vision",
+    desc: "To be West Africa's leading construction and infrastructure company, known for new ideas, high standards and sustainable work that leaves communities better off.",
+  },
 ];
 
 export const VALUES = [
   {
-    icon: "Award",
+    title: "Commitment",
+    desc: "We answer when you call and work to the deadline we agreed.",
+  },
+  {
     title: "Quality",
-    desc: "Work checked stage by stage, so defects are found before handover rather than after.",
+    desc: "Pothole or highway, the work is held to the same standard.",
   },
   {
-    icon: "Shield",
-    title: "Safety First",
-    desc: "Site rules, proper gear and daily briefings, for our crews and everyone else on site.",
+    title: "Integrity",
+    desc: "We are honest with clients, including when the news is not good.",
   },
   {
-    icon: "Clock",
-    title: "On-Time Delivery",
-    desc: "Programmes we can hold to, and early notice to you if a date has to move.",
-  },
-  {
-    icon: "Users",
-    title: "Experienced Team",
-    desc: "Supervisors, engineers and tradesmen who have run this type of work before.",
+    title: "Adaptability",
+    desc: "No two sites are the same, so we change how we work to suit.",
   },
 ];
 
-/* Names in the CMS are placeholders — Jane Doe, John Smith, Alice Johnson.
-   Rendered because the section is real, but these must be replaced before
-   this goes anywhere public. */
+/* ---------- leadership ----------
+
+   In reporting order, chief executive first. Facts are from the brochure's
+   Senior Management page. The brochure gives no pronoun for Mike Owusu, so
+   that bio doesn't use one. */
 export const LEADERS = [
   {
-    name: "Jane Doe",
+    name: "Kwadwo Adjei-Barwuah",
     position: "Chief Executive Officer",
-    bio: "Fifteen years leading product and engineering teams. Sets the direction of the business and where it invests.",
-    placeholder: true,
+    bio: "Kwadwo has spent more than 31 years in telecommunications and infrastructure, at British Telecom, MTN, Vodafone and Modern Construction Company. That gave him a thorough grounding in civil engineering and large projects. BNAB's growth, and its reputation for delivering well, owe a great deal to his leadership.",
   },
   {
-    name: "Alice Johnson",
-    position: "Chief Operating Officer",
-    bio: "Runs operations and client delivery, from programme through to handover.",
-    placeholder: true,
+    name: "Kingsley Aduah",
+    position: "Chief Financial Officer",
+    bio: "Kingsley is a Chartered Accountant with more than 26 years of multinational experience. He connects finance to operations, and has restructured businesses, worked with start-ups and managed finances in some of Africa's harder markets.",
   },
   {
-    name: "John Smith",
-    position: "Chief Technology Officer",
-    bio: "Systems architect. Leads the engineering side of BNAB's software work.",
-    placeholder: true,
+    name: "George Ofori",
+    position: "Chief Operations Officer",
+    bio: "George has 31 years of experience in IT and telecommunications, running operations across East and West Africa and the Middle East. He has worked for Zain, TIGO and Vodafone.",
+  },
+  {
+    name: "Mike Owusu",
+    position: "Director of Supply Chain Management",
+    bio: "Mike has led supply chains for more than 16 years in energy, telecommunications, agribusiness and finance. Mike holds an MBA from Purdue University and is a professional member of the Chartered Institute of Procurement & Supply (CIPS).",
+  },
+  {
+    name: "Kwame Okyere Prempeh Forson",
+    position: "Investment and Strategy",
+    bio: "Kwame has more than 20 years of experience in construction, pharmaceuticals, banking and education, including work with Bellway Homes, Novartis Pharma and HSBC Bank. He works on strategy, partnerships and new business.",
   },
 ];
 
-/* ---------- service lines ---------- */
+/* ---------- service lines ----------
+
+   Four entries a line, so each page is one row. Merge into an existing entry
+   before adding a fifth. */
 
 export const LINES = [
   {
-    label: "Technology",
-    slug: "technology",
-    fromCms: true,
-    tagline: "Software that fits the business",
-    detail: "Custom systems, web, mobile and cloud",
-    photo: "laptop",
-    lead: {
-      title: "Custom Software Development",
-      sub: "Built around how the business already works",
-      photo: "laptop",
-      shot: {
-        title: "BNAB developers in the real office — not stock.",
-        body: "4:5 crop, natural window light, muted neutrals. Candid beats posed.",
-        ref: "Shot list ref #10",
-      },
-    },
-    services: [
-      {
-        icon: "Code",
-        title: "Custom Software Development",
-        desc: "Systems built around how a business already works, and sized to grow with it.",
-      },
-      {
-        icon: "Globe",
-        title: "Web Development",
-        desc: "Websites and web applications that hold up on any screen and on a slow connection.",
-      },
-      {
-        icon: "Smartphone",
-        title: "Mobile App Development",
-        desc: "Android and iOS apps, native or from one shared codebase where that makes sense.",
-      },
-      {
-        icon: "Cloud",
-        title: "Cloud Solutions",
-        desc: "Migration onto cloud infrastructure, and the running of it afterwards.",
-      },
-      {
-        icon: "Shield",
-        title: "Cybersecurity",
-        desc: "Assessments, hardening and monitoring, plus the evidence auditors ask for.",
-      },
-      {
-        icon: "Database",
-        title: "Data Analytics",
-        desc: "Reporting and dashboards built on the data a business already collects.",
-      },
-      {
-        icon: "Cpu",
-        title: "AI & Machine Learning",
-        desc: "Automation of repetitive work, where a model does the job better than a fixed rule.",
-      },
-      {
-        icon: "Zap",
-        title: "Tech Consulting",
-        desc: "A second opinion on what to build, what to buy and what to leave alone.",
-      },
-    ],
-  },
-  {
     label: "Construction",
     slug: "construction",
-    fromCms: true,
-    tagline: "Building across Ghana since 2008",
-    detail: "Commercial, residential, industrial and civil",
-    photo: "buildingSite",
-    /* The CMS `aboutDescription`, which exists only on this line. It belongs
-       on a Construction page, not in the company About, and LinePage renders
-       it there. Its "over 15 years" read oddly beside the "over 50 years of
-       combined managerial expertise" in ABOUT and the 50+ stat — different
-       measures, same site — so it now dates from the founding year instead. */
+    tagline: "Roads, buildings and markets",
+    detail: "Design, construction, repair and upkeep, in Ghana and West Africa",
+    photo: "trunkTipper",
     intro:
-      "Construction work since 2008, from single residential units to large commercial complexes.",
-    lead: {
-      title: "Commercial Buildings",
-      sub: "Office complexes and business centres",
-      photo: "buildingSite",
-      shot: {
-        title: "An actual BNAB commercial site, mid-build.",
-        body: "4:3 crop, golden-hour or overcast, real safety gear, muted tones.",
-        ref: "Shot list ref #16",
-      },
-    },
+      "We have been building since 2008, for government agencies, private clients and international organisations.",
+    cta: "Planning a road or a building?",
     services: [
       {
-        icon: "Building",
-        title: "Commercial Buildings",
-        desc: "Office complexes, corporate headquarters and business centres, shell and core through to fit-out.",
+        title: "Roads",
+        desc: "Survey and design, earthworks, asphalt and concrete, resurfacing, drainage, bridges, signs and street lights.",
       },
       {
-        icon: "Home",
-        title: "Residential Projects",
-        desc: "Houses, apartment blocks and residential estates, single units through to phased developments.",
+        title: "Buildings",
+        desc: "New homes, offices, shops, schools and hospitals, and the repair and renovation of existing ones.",
       },
       {
-        icon: "Factory",
-        title: "Industrial Facilities",
-        desc: "Manufacturing plants, warehouses and industrial complexes.",
+        title: "Markets",
+        desc: "Stalls and sheds, sanitation, access roads and walkways, whether new or renovated.",
       },
       {
-        icon: "Warehouse",
-        title: "Infrastructure",
-        desc: "Roads, bridges and public works.",
-      },
-      {
-        icon: "Store",
-        title: "Retail & Shopping",
-        desc: "Shopping malls, retail units and commercial fit-out.",
-      },
-      {
-        icon: "Utensils",
-        title: "Hospitality",
-        desc: "Hotels, restaurants and entertainment venues.",
+        title: "Maintenance",
+        desc: "Planned and corrective maintenance, facility management and upkeep of infrastructure.",
       },
     ],
   },
   {
-    /* Not in the CMS — carried over from the earlier prototype in this repo.
-       Copy is directional and needs confirming with BNAB. */
-    label: "Port Services",
-    slug: "port-services",
-    fromCms: false,
-    tagline: "Keeping Tema Port moving",
-    detail: "Stevedoring, haulage and manpower",
-    photo: "temaTerminal",
-    lead: {
-      title: "Manpower & offloading",
-      sub: "Vessel-side crews, every shift",
-      photo: "temaTerminal",
-      shot: {
-        title: "BNAB's actual crew at Tema Port during an offloading operation.",
-        body: "4:3 crop, overcast diffused light, muted blue-grey tones. Highest-credibility shot on the whole site.",
-        ref: "Shot list ref #21",
-      },
-    },
+    label: "Technology",
+    slug: "technology",
+    tagline: "IT and network services",
+    detail: "Equipment, networks, support and advice",
+    photo: "dataCentre",
+    intro:
+      "Much of our leadership came from telecoms, at British Telecom, MTN, Vodafone, Zain and TIGO. That is the experience behind our IT work.",
+    cta: "Need a network, equipment or support?",
     services: [
       {
-        icon: "Anchor",
-        title: "Stevedoring & Offloading",
-        desc: "Vessel-side crews working container, bulk and break-bulk at Tema Port around the clock.",
+        title: "Networks",
+        desc: "IT infrastructure and networks, installed, configured and maintained.",
       },
       {
-        icon: "Truck",
-        title: "Haulage & Warehousing",
-        desc: "Bonded and general storage, plus onward haulage from quay to door.",
+        title: "Support",
+        desc: "Help with hardware and software when something stops working.",
       },
       {
-        icon: "HardHat",
-        title: "Terminal Manpower",
-        desc: "Trained, certified crews supplied by the shift or by the contract.",
+        title: "Equipment",
+        desc: "Technology equipment, sourced and supplied.",
+      },
+      {
+        title: "Advice",
+        desc: "Which technology suits the job, and how to make separate systems work together.",
+      },
+    ],
+  },
+  {
+    label: "Port Services",
+    slug: "port-services",
+    tagline: "Dock labour and cargo support",
+    detail: "Crews, supervision and safety support for port operations",
+    photo: "portTerminal",
+    intro:
+      "We supply labour and cargo support to port operators under contract, within a scope agreed with each client.",
+    cta: "Need a crew at the port?",
+    services: [
+      {
+        title: "Dock labour",
+        desc: "Dock workers, supplied and deployed where the operation needs them.",
+      },
+      {
+        title: "Cargo handling",
+        desc: "Crews to help handle cargo and support related port operations.",
+      },
+      {
+        title: "Supervision",
+        desc: "Coordination, supervision and attendance for the whole crew.",
+      },
+      {
+        title: "Safety",
+        desc: "Support with health and safety, and with meeting port requirements.",
+      },
+    ],
+  },
+  {
+    label: "Consulting",
+    slug: "consulting",
+    tagline: "Project management and training",
+    detail: "For building, road and market construction",
+    photo: "trunkGrader",
+    intro:
+      "We help clients plan and run construction projects, and we train the people who work on them.",
+    cta: "Want help running a project?",
+    services: [
+      {
+        title: "Training",
+        desc: "Project planning, site management, road building, renovation, equipment handling and safety.",
+      },
+      {
+        title: "Project controls",
+        desc: "Schedule, budget and changes in scope, tracked through every phase.",
+      },
+      {
+        title: "Reporting",
+        desc: "Web-based reports and live project data, so you can see where the work stands.",
+      },
+      {
+        title: "Safety and quality",
+        desc: "Checks that run from design through to the work on site.",
       },
     ],
   },
 ];
 
-/* ---------- routing ---------- */
-
-export const slugify = (value) =>
-  value
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
 export const lineBySlug = (slug) => LINES.find((line) => line.slug === slug);
 
-export const projectsForLine = (label) =>
-  PROJECTS.filter((project) => project.line === label);
+/* ---------- navigation ---------- */
 
-/* ---------- header ---------- */
-
-export const NAV_PRIMARY = LINES.map((line) => ({
+export const NAV_SERVICES = LINES.map((line) => ({
   label: line.label,
   href: `/${line.slug}`,
-  links: line.services.map((service) => ({
-    label: service.title,
-    href: `/${line.slug}#${slugify(service.title)}`,
-  })),
 }));
 
-export const NAV_SECONDARY = [
+export const NAV_COMPANY = [
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-/* ---------- hero ---------- */
-
-export const SLIDES = LINES.map((line) => ({
-  name: line.label,
-  tagline: line.tagline,
-  detail: line.detail,
-  photo: line.photo,
-  href: `/${line.slug}`,
-}));
-
 /* ---------- projects ----------
 
-   All 12 works from the CMS.
-
-   NOTE: the IoT record has test data spliced into it at source —
-     title       "IoT Monitoring PlatforNew Test Projectm"
-     description "...and prediThis is a new test project description.ctive..."
-     category    "IoT SolutionsTest Category"
-   The inserted substrings are removed here, which restores the text
-   unambiguously. It still needs fixing in the CMS. */
+   The brochure gives no dates or contract values, so none are shown. It marks
+   the four CONTRACTS as completed and Odawna as ongoing; the rest it lists
+   without a status. Place names are as printed, except Mumford, which the
+   brochure misspells "Mamford". "Abrema" is unconfirmed. */
 
 export const PROJECTS = [
   {
-    title: "Metropolitan Tower",
-    category: "Commercial Skyscraper",
-    year: "2023",
-    location: "Downtown District",
-    desc: "45 storeys of office, retail and residential space.",
-    line: "Construction",
-    photo: "buildingSite",
+    title: "Odawna Market Regeneration",
+    client: "Accra · Ongoing",
+    desc: "A public-private partnership to turn Odawna Market into a modern and safe place to trade.",
+    photos: ["odawnaFrontage"],
   },
   {
-    title: "Grand Shopping Plaza",
-    category: "Retail Complex",
-    year: "2023",
-    location: "City Center",
-    desc: "Shopping centre with over 200 units, restaurants and entertainment space.",
-    line: "Construction",
-    photo: "concrete",
+    title: "Swedru Pothole Patching",
+    client: "Department of Urban Roads",
+    desc: "Repairs on busy streets, done with traffic still moving around the crews.",
+    photos: ["swedruCrew", "swedruJunction", "swedruAsphalt", "swedruRoadside"],
   },
   {
-    title: "Luxury Residences",
-    category: "Residential Complex",
-    year: "2022",
-    location: "Hillside District",
-    desc: "150 apartments with shared amenities.",
-    line: "Construction",
-    photo: "plastering",
+    title: "Routine Trunk Road Maintenance",
+    client: "Ministry of Roads and Highways",
+    desc: "Grading, surfacing and upkeep on the Ankamu and Apam town roads.",
+    photos: ["trunkGrader", "trunkTipper", "trunkLoader", "trunkBitumen"],
   },
   {
-    title: "Tech Campus",
-    category: "Corporate Headquarters",
-    year: "2022",
-    location: "Innovation Park",
-    desc: "Corporate campus built to a sustainable design brief.",
-    line: "Construction",
-    photo: "meeting",
-  },
-  {
-    title: "Industrial Complex",
-    category: "Manufacturing",
-    year: "2021",
-    location: "Industrial Zone",
-    desc: "Manufacturing facility with automated systems.",
-    line: "Construction",
-    photo: "forklift",
-  },
-  {
-    title: "Riverside Restaurant",
-    category: "Hospitality",
-    year: "2021",
-    location: "Waterfront",
-    desc: "Waterfront restaurant with river views.",
-    line: "Construction",
-    photo: "road",
-  },
-  {
-    title: "AI-Powered CRM",
-    category: "AI & ML",
-    year: "",
-    location: "",
-    desc: "Customer relationship system with automated workflows and model-driven scoring.",
-    line: "Technology",
-    photo: "dataCentre",
-  },
-  {
-    title: "E-Commerce Platform",
-    category: "Web Development",
-    year: "",
-    location: "",
-    desc: "Multi-vendor storefront with inventory management and sales reporting.",
-    line: "Technology",
-    photo: "laptop",
-  },
-  {
-    title: "Healthcare Management System",
-    category: "Custom Software",
-    year: "",
-    location: "",
-    desc: "HIPAA-compliant healthcare platform for patient management, appointment scheduling, and telemedicine.",
-    line: "Technology",
-    photo: "network",
-  },
-  {
-    title: "Financial Analytics Dashboard",
-    category: "Data Analytics",
-    year: "",
-    location: "",
-    desc: "Financial data visualisation for investment firms and banks.",
-    line: "Technology",
-    photo: "temaHarbour",
-  },
-  {
-    title: "Mobile Banking App",
-    category: "Mobile Development",
-    year: "",
-    location: "",
-    desc: "Mobile banking app with biometric sign-in and transaction monitoring.",
-    line: "Technology",
-    photo: "portCranes",
-  },
-  {
-    title: "IoT Monitoring Platform",
-    category: "IoT Solutions",
-    year: "",
-    location: "",
-    desc: "Industrial IoT platform for real-time monitoring and predictive maintenance of manufacturing equipment.",
-    line: "Technology",
-    photo: "temaTerminal",
+    title: "Private Housing Developments",
+    client: "Private clients",
+    desc: "Residential estates and the access roads that serve them.",
+    photos: ["housingStreet", "housingRoad", "housingWall", "housingGate"],
   },
 ];
+
+export const CONTRACTS = [
+  {
+    client: "Ghana Highway Authority",
+    location: "Ankamu, Mumford, Hweda",
+    scope: "Highway construction and rehabilitation",
+  },
+  {
+    client: "Department of Feeder Roads",
+    location: "Effutu, Agona Abrema",
+    scope: "Rural road development and improvement",
+  },
+  {
+    client: "Department of Urban Roads",
+    location: "Swedru, Winneba",
+    scope: "Urban road network development",
+  },
+  {
+    client: "Department of Urban Roads",
+    location: "Mankessim",
+    scope: "Municipal road improvement",
+  },
+];
+
+export const ODAWNA = {
+  title: "Odawna Market Regeneration",
+  client: "Accra · Ongoing",
+  paragraphs: [
+    "Odawna Market is near Kwame Nkrumah Circle in Accra. BNAB is working on its regeneration through a public-private partnership, with the Korle Klottey Municipal Assembly as the main partner. Final approval and signing took a few years of work with the Assembly, the Regional Coordinating Council, the ministries responsible for finance and local government, and the Attorney-General's Department.",
+    "The plan covers modern stalls and commercial space, better drainage, sanitation and waste management, parking and storage, walkways accessible to disabled people, ICT systems to help run the market, and its long-term maintenance.",
+  ],
+  photos: ["odawnaFrontage", "odawnaInterior", "odawnaOverview"],
+  caption: "Design visuals",
+};
 
 /* ---------- contact ---------- */
 
 export const CONTACT_INTRO = {
-  title: "Start a project",
+  title: "Talk to us",
   desc: "Tell us what you need and who to call back. We answer during office hours, Monday to Friday.",
 };
-
-export const CONTACT = [
-  { icon: "mail", title: "Email us", desc: COMPANY.email },
-  { icon: "phone", title: "Call us", desc: COMPANY.phones.join(" · ") },
-  { icon: "pin", title: "Visit us", desc: "Adjiringanor, Accra" },
-  {
-    icon: "clock",
-    title: "Office hours",
-    desc: `Mon-Fri, ${COMPANY.hoursWeekday}`,
-  },
-];
-
-/* ---------- footer ---------- */
-
-export const FOOTER_COLUMNS = [
-  ...LINES.map((line) => ({
-    title: line.label,
-    links: line.services.slice(0, 5).map((service) => ({
-      label: service.title,
-      href: `/${line.slug}#${slugify(service.title)}`,
-    })),
-  })),
-  {
-    title: "Company",
-    links: [
-      { label: "About BNAB", href: "/about" },
-      { label: "Projects", href: "/projects" },
-      { label: "Leadership", href: "/about#leadership" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-];

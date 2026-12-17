@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SLIDES, photo } from "@/components/content";
+import { LINES, photo } from "@/components/content";
 import { IconPause, IconPlay } from "@/components/icons";
 
 /* mi.com runs its indicator fill for 5s, so the slide holds for 5s. */
@@ -24,17 +24,17 @@ export default function Hero() {
     clearInterval(timerRef.current);
     if (!playing) return undefined;
     timerRef.current = setInterval(
-      () => setCurrent((prev) => (prev + 1) % SLIDES.length),
+      () => setCurrent((prev) => (prev + 1) % LINES.length),
       AUTO_MS
     );
     return () => clearInterval(timerRef.current);
   }, [playing, current]);
 
   const goTo = useCallback((index) => {
-    setCurrent((index + SLIDES.length) % SLIDES.length);
+    setCurrent((index + LINES.length) % LINES.length);
   }, []);
 
-  const slide = SLIDES[current];
+  const slide = LINES[current];
 
   return (
     <section className="hero" aria-roledescription="carousel" aria-label="Service lines">
@@ -42,12 +42,12 @@ export default function Hero() {
           mounted, and cross-fade. Both load up front — a lazy slide would
           flash empty on the first rotation. */}
       <div className="hero__media">
-        {SLIDES.map((s, i) => (
+        {LINES.map((s, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            key={s.name}
+            key={s.label}
             className={`hero__bg${i === current ? " hero__bg--active" : ""}`}
-            src={photo(s.photo, 1400)}
+            {...photo(s.photo)}
             alt=""
           />
         ))}
@@ -59,27 +59,27 @@ export default function Hero() {
       <div className="hero__content">
         <div className="hero__info" key={current}>
           <div className="hero__info-upper">
-            <h1 className="hero__name">{slide.name}</h1>
+            <h1 className="hero__name">{slide.label}</h1>
             <p className="hero__tagline">{slide.tagline}</p>
             <p className="hero__detail">{slide.detail}</p>
           </div>
           <div>
-            <Link href={slide.href} className="btn">
-              Learn more
+            <Link href={`/${slide.slug}`} className="btn">
+              More on {slide.label.toLowerCase()}
             </Link>
           </div>
         </div>
       </div>
 
       <div className="hero__controller">
-        {SLIDES.map((s, i) => (
+        {LINES.map((s, i) => (
           <button
             type="button"
-            key={s.name}
+            key={s.label}
             className={`hero__indicator${
               i === current ? " hero__indicator--active" : ""
             }${i === current && playing ? " hero__indicator--running" : ""}`}
-            aria-label={`Go to slide ${i + 1}: ${s.name}`}
+            aria-label={`Go to slide ${i + 1}: ${s.label}`}
             aria-current={i === current}
             onClick={() => goTo(i)}
           >

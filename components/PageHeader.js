@@ -8,7 +8,7 @@ export default function PageHeader({ eyebrow, title, description, image }) {
       {image && (
         <div className="page-header__media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo(image, 1400)} alt="" />
+          <img {...photo(image)} alt="" />
           <div className="page-header__feather" />
         </div>
       )}

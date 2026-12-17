@@ -1,24 +1,27 @@
 import Link from "next/link";
-import ProjectGrid from "@/components/ProjectGrid";
-import { PROJECTS } from "@/components/content";
+import { PROJECTS, photo } from "@/components/content";
 
-/* `limit` trims the homepage to one clean row set; /projects passes nothing
-   and gets all twelve. */
-export default function Projects({ limit }) {
-  const items = limit ? PROJECTS.slice(0, limit) : PROJECTS;
-
+/* One row of three. /projects carries the full record. */
+export default function Projects() {
   return (
-    <section className="section" id="projects">
+    <section className="section section--stacked">
       <div className="container">
-        <h2 className="section-title">Our work</h2>
-        <ProjectGrid items={items} />
-        {limit && PROJECTS.length > limit && (
-          <p className="section-more">
-            <Link href="/projects" className="btn">
-              View all {PROJECTS.length} projects
-            </Link>
-          </p>
-        )}
+        <div className="section-head">
+          <h2 className="section-title">Our work</h2>
+          <Link href="/projects" className="text-link">
+            All projects
+          </Link>
+        </div>
+        <div className="project-grid">
+          {PROJECTS.slice(0, 3).map((item) => (
+            <article className="project" key={item.title}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img {...photo(item.photos[0])} loading="lazy" />
+              <h3 className="project__title">{item.title}</h3>
+              <p className="project__meta">{item.client}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

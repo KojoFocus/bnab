@@ -1,11 +1,12 @@
-# BNAB Website — Next.js prototype
+# BNAB Website
 
-Homepage prototype for BNAB Solutions, built on the App Router.
+Website for BNAB Ghana Ltd, built on the App Router.
 
-Layout and design follow **[mi.com/global](https://www.mi.com/global/)**: a slim
-sticky header, a light hero carousel, an underlined tab section, a three-up
-explore grid, four support links, and a dark footer. White page, near-monochrome
-type, a lot of air.
+The site is deliberately minimal: one typeface, one left edge, space and
+hairlines instead of cards, and no icons beside text. Type scale, banner heights
+and button sizes come from **[mi.com/global](https://www.mi.com/global/)**.
+Before adding a section, a fifth service to a line, or a new control, check
+whether something existing can carry it.
 
 ## Structure
 
@@ -14,37 +15,37 @@ app/
   layout.js          root layout — Nav, Footer, font, globals.css
   globals.css        design tokens + all component styles
   page.js            /                 homepage
-  technology/        /technology       line page
   construction/      /construction     line page
+  technology/        /technology       line page
   port-services/     /port-services    line page
-  projects/          /projects         all 12, grouped by line
-  about/             /about            about, stats, values, leadership
-  contact/           /contact          contact details, office, hours
+  consulting/        /consulting       line page (project management, training)
+  projects/          /projects         Odawna, road contracts, photo record
+  about/             /about            about, mission, values, leadership
+  contact/           /contact          office, post, email, phone, hours
+  privacy/           /privacy          privacy note and photo credits
+  fonts/             Inter, bundled
 components/
-  Brand.js           the logo, header and footer sizes
-  PageHeader.js      interior page header
-  ServiceGrid.js     services as icon cards, deep-linkable
-  ProjectGrid.js     project cards
-  LinePage.js        shared body for the three line pages
-  content.js      all copy, image references and photo briefs
-  icons.js        inline SVG icon set (mi.com uses an icon font; we inline)
-  Nav.js          sticky header, routed dropdown, mobile drawer
-  Hero.js         3-slide carousel — photo column, copy on clear ground
-  Featured.js     tabbed service lines — lead card + every service as icons
-  Projects.js     all 12 projects, category / location / year
-  About.js        about copy, four stats, four values
-  Leadership.js   three leaders
-  Contact.js      email, phone, address, office hours
-  Footer.js       service columns, real contact block, social, region
+  content.js      all copy, photo references and credits
+  Nav.js          seven links; a drawer below 1025px
+  Hero.js         four-slide carousel, one per service line
+  Featured.js     the four service lines on the homepage
+  ServiceGrid.js  a row of short entries (services, lines, values)
+  LinePage.js     shared body for the four line pages
+  Projects.js     a row of three projects
+  PhotoStrip.js   a row of project photographs with a caption
+  About.js        full version for /about, AboutSummary for the homepage
+  Leadership.js   the five leaders, in reporting order
+  PageHeader.js   interior page header
+  Footer.js, Brand.js, icons.js
 public/
-  bnab_logo.png   used in the header
+  bnab_logo.png   the logo
+  photos/         BNAB's photographs, plus two stock- images
 ```
 
 ## Design tokens
 
 Metrics are lifted from mi.com's own stylesheets, not eyeballed — the banner,
-content box, info column, card rows, type steps and buttons all match theirs at
-the same breakpoints.
+info column, type steps and buttons match theirs at the same breakpoints.
 
 | Token | ≤720 | 721–1024 | 1025–1440 | ≥1441 |
 | --- | --- | --- | --- | --- |
@@ -54,11 +55,8 @@ the same breakpoints.
 | Side padding | 16px | 32px | 32px | 32px |
 | Content width | — | 1000px | 1180px | 1400px |
 | Banner height | 480px | 360px | 476px | 600px |
-| Banner content box | 300×412 | 900×260 | 1080×360 | 1440×480 |
 | Hero info column | 100% | 360px | 400px | 520px |
 | Hero title / subtitle | 28/16 | 32/16 | 36/18 | 48/24 |
-| Card row height | auto | 280px | 280px | 348px |
-| Grid gap | 12px | 16px | 16px | 24px |
 | Buttons | 28px | 32px | 36px | 40px |
 | Section titles | 21px | 24px | 28px | 32px |
 
@@ -70,63 +68,28 @@ to Segoe UI on Windows — a humanist face with a calligraphic `a` and a
 curved-tail `g`. At identical sizes it reads nothing like the reference, and
 that difference is easy to mistake for a sizing problem.
 
-We use **Inter**, the closest freely licensed stand-in, self-hosted by
-`next/font` — no external request, no layout shift. Swapping is a one-line
-change in `app/layout.js`; Hanken Grotesk and Onest are both rounder and a
-little closer to MiSans's warmth.
-
-MiSans itself is published by Xiaomi rather than sold, so it may be usable
-here — but that needs a licence check, and hotlinking their CDN isn't an option
-for production either way.
+We use **Inter**, the closest freely licensed stand-in. The Latin variable file
+is bundled at `app/fonts/inter-latin.woff2` and loaded with `next/font/local`.
+It used to come from `next/font/google`, which downloads at compile time. In
+development the page and the stylesheet ended up with different generated names
+for the font, and the whole site fell back to Times.
 
 ## Colour
 
-A warm near-neutral base with two golds. Nothing is pure black or pure white —
-the warm undertone is what keeps the gold from reading as a warning colour.
+A warm near-neutral base and one gold. Nothing is pure black or pure white.
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `--gold` | `#f2c700` | Signature. Straight off the logo. Decorative marks only |
-| `--gold-ui` | `#c9a227` | Muted brass. Fills beneath dark text, and rules |
-| `--ink` | `#1a1917` | Primary text, buttons |
-| `--charcoal` | `#2b2a28` | Footer surface |
+| `--gold` | `#f2c700` | Straight off the logo. The carousel bar only |
+| `--ink` | `#1a1917` | Headings, buttons |
+| `--charcoal` | `#2b2a28` | Footer |
 | `--body` | `#6e6a63` | Body and secondary text |
-| `--muted` | `#9a958c` | Icons, footer column headings |
-| `--surface` | `#faf9f7` | Page (bone, not white) |
-| `--card` | `#f2efea` | Card fill |
-| `--line` | `#e6e3dd` | Rules |
+| `--muted` | `#9a958c` | Small labels |
+| `--surface` | `#faf9f7` | Page |
+| `--card` | `#f2efea` | Alternate section ground |
+| `--line` / `--track` | `#e6e3dd` / `#d8d4cc` | Hairlines, light and stronger |
 
-### Why the golds are split, and what they may not do
-
-Measured contrast, not opinion:
-
-| Use | Ratio | |
-| --- | --- | --- |
-| `--gold` text on bone | 1.6:1 | unusable at any size |
-| `--gold-ui` text on bone | 2.4:1 | fails AA (needs 4.5:1) |
-| White text on `--gold-ui` | 2.4:1 | fails |
-| Ink text on `--gold-ui` | 6.9:1 | passes |
-| `--gold` on `--charcoal` | 12.9:1 | passes |
-
-So neither gold may ever be link or button text on a light background, and
-`--gold-ui` may not carry white text. It works as a **fill under ink**, as a
-**rule**, and on dark surfaces. Buttons stay ink for this reason.
-
-In practice gold currently appears in exactly three places: the logo, the
-active tab underline (`--gold-ui`), and the running carousel indicator
-(`--gold`) — which is the one hero moment the signature colour gets.
-
-## The hero's four levels
-
-mi.com's slide is `name → tagline → detail → action`, and the name is an SVG
-wordmark. That is what makes their banner feel sparse — not brevity. Their
-slides carry 11–18 words of live text; ours carries 14. The prose is confined
-to the two smallest levels and everything above them reads as a mark.
-
-We have no product names, so the service line takes that slot (`name` in
-`content.js`). If BNAB ever commissions drawn service-line lockups, that field
-is where they belong — swapping text for artwork there is the single biggest
-step towards the reference's feel.
+Gold on the page colour is 1.6:1, so it can never be text or a button.
 
 ## The hero's photo column
 
@@ -148,12 +111,6 @@ least **30px** of clearance at every width from 901px to 2560px (narrowest:
 Below 901px the photo goes full-bleed and the feather runs top-to-bottom
 instead, with the copy at the top.
 
-This is all a stand-in for art direction. The photo briefs in `content.js`
-should be updated to require the negative space (subject in the right third,
-clean sky / wall / tarmac across the left third) before the real shoot; once
-that lands, `--media-left` can go back toward 0 and the feather can be dialled
-right down.
-
 ## Interior page headers
 
 Same photo-column idea as the hero, but the header is short, so its bottom
@@ -166,10 +123,8 @@ The inner blend is also tighter than the hero's — opaque to 8% and clear by
 24%, against the hero's 14%/34%. The copy sits entirely left of the image box
 on these pages, so a wide wash was fogging a fifth of the photo for no reason.
 
-Index pages group with `.section-head` — a left-aligned title, a hairline rule
-and a count — rather than a centred `.section-title` per group. Three centred
-headings stacked down a page compete with the page title instead of dividing
-under it.
+Below 901px there is no clear ground beside the copy, and the site photographs
+are too dark to set grey text on, so the photo stacks beneath the text instead.
 
 ## Routing
 
@@ -177,25 +132,8 @@ Nav and Footer live in `app/layout.js`, so every route carries them. Each line
 page is its own folder rather than one dynamic segment — a root-level `[slug]`
 would swallow `/about` and `/contact` too.
 
-The header dropdown deep-links to individual services: every service card
-carries a slugged id, so `/technology#cloud-solutions` lands on the right one.
-
-Three links still point nowhere, because there is nothing to point at yet:
-the four social icons (no accounts in the CMS) and **Privacy** (no page). Every
-other internal link on the site resolves — verified by crawling the rendered
-homepage and requesting each `href`.
-
-Project cards are `<article>`, not links. There are no project detail pages,
-and a card that looks clickable but isn't is worse than one that doesn't.
-
-## Brand presence
-
-The client's note was that the brand wasn't present enough. Three changes:
-
-- the header mark went 26px → 34px → **46px** (54px above 1441px), with the
-  header grown from 48px to 72px to hold it
-- the logo now leads the **footer** as well, at 52px, beside the legal name
-- the footer carries a one-line positioning statement under the mark
+The navigation collapses into the drawer at 1024px: seven links are too
+tight beside the logo below that.
 
 ## Running it
 
@@ -208,78 +146,43 @@ Then open http://localhost:3000.
 
 ## Content
 
-Technology and Construction content in `components/content.js` — company facts,
-service names *and* descriptions, projects, stats, values, leadership and
-contact details — is **verbatim from BNAB's live CMS**
-(`bnab-tech-website.vercel.app`, `/api/content/technology` and
-`/api/content/construction`).
+Everything in `components/content.js` comes from the **BNAB company brochure,
+December 2026**: services, projects, clients, leadership, figures and
+departmental emails. The wording is plainer than the brochure's, but it should
+never claim more than the brochure does.
 
-**Port Services has no CMS record.** It is carried over from the earlier
-prototype in this repo and is flagged `fromCms: false` in `content.js`. Its
-copy is directional and needs confirming — ideally by adding the line to the
-CMS so all three have one source.
+Three things are carried over from earlier versions of the site and are not in
+the brochure: the Adjiringanor street address, the office hours and the
++233 24 222 2231 number.
 
-### Coverage
+The old CMS (`bnab-tech-website.vercel.app`) is **no longer a source**. Its
+leaders (Jane Doe, John Smith, Alice Johnson), its twelve projects and its
+client and success-rate figures were filler.
 
-`scripts` aside, a check against the API confirms **81 of 82** distinct CMS
-strings reach the page. The one exception is `contactTitle` for construction
-("Start Your Construction Project") — there are two contact headings, one per
-line, and a single homepage can only carry one. It uses the technology
-heading, "Let's Start Your Project".
+### Worth confirming with BNAB
 
-Note that tabs and the carousel render one line at a time, so most of that
-copy lives in the client bundle rather than the initial HTML. It is on the
-page; it just isn't all in view at once.
+- **"Effutu Agona Abrema"**, the Feeder Roads contract, is printed without
+  punctuation and "Abrema" couldn't be confirmed. It may be Agona Abrem.
+- Two brochure spellings were corrected: "Mamford" to **Mumford**, and "Ghana
+  Highways Authority" to **Ghana Highway Authority**.
+- The mission and vision on /about are plainer versions of the brochure's
+  statements, not the official wording.
 
-### Known problems in the source data
+## Photography
 
-- The construction hero claims **500+ projects / 15+ years**; both about
-  sections claim **300+ / 50+**. These conflict. `STATS` uses the about
-  figures. Someone should decide which is true.
-- One technology project has test data spliced into it at source:
+`public/photos` holds BNAB's own photographs, extracted from the brochure PDF.
+They are about 720px wide (the Odawna design visuals about 450px), which is
+enough for the layout but soft on high-density screens. Replace them with the
+originals under the same file names when available.
 
-  | field | stored value |
-  | --- | --- |
-  | title | `IoT Monitoring PlatforNew Test Projectm` |
-  | description | `...and prediThis is a new test project description.ctive...` |
-  | category | `IoT SolutionsTest Category` |
+Two stock photographs remain, the server racks on Technology and the container
+terminal on Port Services, because the brochure has none of either. They are
+CC BY-SA 3.0 and credited on /privacy; drop the credit when they are replaced.
 
-  The inserted substrings are removed in `content.js`, which restores the text
-  unambiguously — but it still needs fixing in the CMS.
-- Leadership is `Jane Doe`, `John Smith` and `Alice Johnson` — placeholders.
-  They are rendered because the section is real, but **they must be replaced
-  before this is published**. The `profileImage` paths (`/leaders/jane-doe.jpg`)
-  also 404 on the source site, so initials stand in for portraits.
-- `galleryImages` is empty for technology and holds one untitled, undescribed
-  Cloudinary image for construction. Not used.
-- `aboutDescription` exists **only on the construction payload** and reads
-  "With over 15 years of experience in the construction industry...". It is
-  not part of the company About: it is construction-only, and its "15 years"
-  contradicts both the "over 50 years of combined managerial expertise" in the
-  About paragraphs and the `50+ Years Experience` stat. It is kept as
-  `LINES[].intro` for a future Construction page and is **not** rendered in
-  the About section, which is the two `aboutParagraphs` and nothing else.
-- **`/api/content/technology` publicly returns contact-form submissions**,
-  including real names, email addresses and company names, with no
-  authentication. That is a personal-data exposure on the live site and should
-  be fixed regardless of this prototype.
+## Still to do
 
-## What's still placeholder
-
-- **All photography** is hotlinked from Wikimedia Commons — real, freely
-  licensed photos used as stand-ins, not BNAB's actual work. `content.js`
-  carries a `shot` brief beside every image describing the photograph that
-  replaces it (crop, light, subject, shot-list ref). Those briefs are data for
-  the shoot; they are deliberately not rendered on the page.
-  The stand-ins are mostly CC BY-SA, which would require attribution if any
-  were ever kept — they are all meant to be replaced.
-- **Every link** is a placeholder (`href="#"`) until the pages exist.
-- Card sub-lines are written to fit the layout; the CMS descriptions are a
-  sentence each and too long for the card at mi.com's row height.
-
-## Next steps
-
-- Build the Technology / Construction / Port Services overview pages.
-- Build the project detail template behind the Explore grid.
-- Wire search, the client area, and the newsletter.
-- Replace placeholder photography once the real shoot is complete.
+- Photographs of IT and port work, and the original files for the rest.
+- Social accounts: add them to `SOCIAL` in `content.js` and the footer icons
+  appear.
+- BNAB should read /privacy before launch. It says the site has no forms,
+  cookies or analytics, so it needs changing if any of those are added.

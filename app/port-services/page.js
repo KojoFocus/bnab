@@ -3,7 +3,7 @@ import LinePage from "@/components/LinePage";
 export const metadata = {
   title: "Port Services",
   description:
-    "Stevedoring and offloading, haulage and warehousing, and terminal manpower at Tema Port.",
+    "Dock labour, cargo handling support, crew supervision, and health and safety support for port operations in Ghana.",
 };
 
 export default function PortServicesPage() {
