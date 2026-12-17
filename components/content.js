@@ -209,9 +209,9 @@ export const VALUES = [
 
 /* ---------- leadership ----------
 
-   In reporting order, chief executive first. Facts are from the brochure's
-   Senior Management page. The brochure gives no pronoun for Mike Owusu, so
-   that bio doesn't use one. */
+   In the order of the brochure's Senior Management page, read across: CEO,
+   COO, CFO, supply chain, investment. The facts are from there too. It gives no
+   pronoun for Mike Owusu, so that bio doesn't use one. */
 export const LEADERS = [
   {
     name: "Kwadwo Adjei-Barwuah",
@@ -219,14 +219,14 @@ export const LEADERS = [
     bio: "Kwadwo has spent more than 31 years in telecommunications and infrastructure, at British Telecom, MTN, Vodafone and Modern Construction Company. That gave him a thorough grounding in civil engineering and large projects. BNAB's growth, and its reputation for delivering well, owe a great deal to his leadership.",
   },
   {
-    name: "Kingsley Aduah",
-    position: "Chief Financial Officer",
-    bio: "Kingsley is a Chartered Accountant with more than 26 years of multinational experience. He connects finance to operations, and has restructured businesses, worked with start-ups and managed finances in some of Africa's harder markets.",
-  },
-  {
     name: "George Ofori",
     position: "Chief Operations Officer",
     bio: "George has 31 years of experience in IT and telecommunications, running operations across East and West Africa and the Middle East. He has worked for Zain, TIGO and Vodafone.",
+  },
+  {
+    name: "Kingsley Aduah",
+    position: "Chief Financial Officer",
+    bio: "Kingsley is a Chartered Accountant with more than 26 years of multinational experience. He connects finance to operations, and has restructured businesses, worked with start-ups and managed finances in some of Africa's harder markets.",
   },
   {
     name: "Mike Owusu",

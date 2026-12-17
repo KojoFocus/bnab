@@ -34,7 +34,7 @@ components/
   Projects.js     a row of three projects
   PhotoStrip.js   a row of project photographs with a caption
   About.js        full version for /about, AboutSummary for the homepage
-  Leadership.js   the five leaders, in reporting order
+  Leadership.js   the five leaders, in the brochure's order
   PageHeader.js   interior page header
   Footer.js, Brand.js, icons.js
 public/
