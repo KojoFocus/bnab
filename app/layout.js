@@ -20,7 +20,7 @@ export const metadata = {
     template: "%s — BNAB Ghana Ltd",
   },
   description:
-    "BNAB Ghana Ltd builds and maintains roads, buildings and markets, and provides IT, port labour, training and project management. Based in Accra since 2008.",
+    "BNAB Ghana Ltd builds and maintains roads, buildings and markets, and provides IT and telecom services, port labour, training and project management. Based in Accra since 2008.",
 };
 
 /* Nav and Footer live here so every route carries them. */

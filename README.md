@@ -19,7 +19,7 @@ app/
   technology/        /technology       line page
   port-services/     /port-services    line page
   consulting/        /consulting       line page (project management, training)
-  projects/          /projects         road contracts, photo record, ongoing (Odawna)
+  projects/          /projects         road contracts, photo record, upcoming (Odawna)
   about/             /about            about, mission, values, leadership
   contact/           /contact          office, post, email, phone, hours
   privacy/           /privacy          privacy note and photo credits
@@ -160,7 +160,7 @@ leaders (Jane Doe, John Smith, Alice Johnson), its twelve projects and its
 client and success-rate figures were filler.
 
 BNAB confirmed in December 2026: **Mamford** and **Agona Abrema** are spelled
-as the brochure prints them, Odawna is **ongoing**, and BNAB does every part of
+as the brochure prints them, Odawna is shown under **Upcoming projects**, and BNAB does every part of
 the cell site and CRM/ERP work (building, supplying, installing, maintaining).
 
 ### Worth confirming with BNAB

@@ -5,7 +5,7 @@ import { CONTRACTS, ODAWNA, PROJECTS } from "@/components/content";
 export const metadata = {
   title: "Projects",
   description:
-    "Road contracts for Ghana's road agencies, private housing developments, and the ongoing Odawna Market regeneration in Accra.",
+    "Road contracts for Ghana's road agencies, private housing developments, and the upcoming Odawna Market regeneration in Accra.",
 };
 
 function Head({ title, client }) {
@@ -63,7 +63,7 @@ export default function ProjectsPage() {
       {/* Last, after all the work that is done, as BNAB asked. */}
       <section className="section section--alt">
         <div className="container">
-          <h2 className="section-title">Ongoing projects</h2>
+          <h2 className="section-title">Upcoming projects</h2>
           <div className="section-head">
             <h3 className="subhead">{ODAWNA.title}</h3>
             <span className="section-head__note">{ODAWNA.client}</span>

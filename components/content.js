@@ -230,7 +230,7 @@ export const SOCIAL = [];
 export const ABOUT = {
   title: "About BNAB",
   paragraphs: [
-    "BNAB is a privately owned Ghanaian company that has been in construction since 2008. We build and repair roads, put up and renovate buildings, develop markets, and look after them once they are in use. We also provide IT services, port labour, training and project management.",
+    "BNAB is a privately owned Ghanaian company that has been in construction since 2008. We build and repair roads, put up and renovate buildings, develop markets, and look after them once they are in use. We also provide IT and telecom services, port labour, training and project management.",
     "Our crews stay on site while the work is running, so routine jobs get done on time and urgent ones are dealt with quickly. Ultimately, we believe that people do business with people, and we try to be clear with ours from the first phone call to the day we hand over.",
   ],
 };
@@ -450,9 +450,9 @@ export const NAV_COMPANY = [
    names are as printed; BNAB confirmed Mamford and Agona Abrema in December
    2026.
 
-   PROJECTS is work done; the homepage shows the first three. Odawna is still
-   ongoing, and BNAB wants it after the finished work, so it is kept apart in
-   ODAWNA and shown last on /projects. */
+   PROJECTS is work done; the homepage shows the first three. BNAB wants
+   Odawna after the finished work, under "Upcoming projects", so it is kept
+   apart in ODAWNA and shown last on /projects. */
 
 export const PROJECTS = [
   {
