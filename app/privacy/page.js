@@ -39,16 +39,19 @@ export default function PrivacyPage() {
 
         <h2 id="photo-credits">Photo credits</h2>
         <p>
-          Most photographs on this site are BNAB&apos;s own. These two are used
-          under licence, and have been resized and cropped:
+          Most photographs on this site are BNAB&apos;s own. These are not.
+          They are used under the licence given, and have been resized and
+          cropped. The colour of the mast photograph has also been softened.
         </p>
         <ul>
-          {PHOTO_CREDITS.map((credit) => (
-            <li key={credit.source}>
-              <a href={credit.source}>{credit.title}</a> by {credit.author},{" "}
-              <a href="https://creativecommons.org/licenses/by-sa/3.0">
-                CC BY-SA 3.0
-              </a>
+          {PHOTO_CREDITS.map(({ source, title, author, license }) => (
+            <li key={source}>
+              <a href={source}>{title}</a> by {author},{" "}
+              {license.url ? (
+                <a href={license.url}>{license.name}</a>
+              ) : (
+                license.name
+              )}
             </li>
           ))}
         </ul>

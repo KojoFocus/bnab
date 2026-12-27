@@ -5,7 +5,7 @@ import { CONTRACTS, ODAWNA, PROJECTS } from "@/components/content";
 export const metadata = {
   title: "Projects",
   description:
-    "The Odawna Market regeneration in Accra, road contracts for Ghana's road agencies, and private housing developments.",
+    "Road contracts for Ghana's road agencies, private housing developments, and the ongoing Odawna Market regeneration in Accra.",
 };
 
 function Head({ title, client }) {
@@ -18,9 +18,6 @@ function Head({ title, client }) {
 }
 
 export default function ProjectsPage() {
-  /* Odawna has its own section above, so the photo record covers the rest. */
-  const photographed = PROJECTS.filter((project) => project.photos.length > 1);
-
   return (
     <>
       <PageHeader
@@ -31,18 +28,6 @@ export default function ProjectsPage() {
       />
 
       <section className="section">
-        <div className="container">
-          <Head title={ODAWNA.title} client={ODAWNA.client} />
-          <div className="columns">
-            {ODAWNA.paragraphs.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
-          </div>
-          <PhotoStrip photos={ODAWNA.photos} caption={ODAWNA.caption} />
-        </div>
-      </section>
-
-      <section className="section section--alt">
         <div className="container">
           <Head title="Completed road contracts" />
           <table className="contracts">
@@ -66,17 +51,31 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {photographed.map((project, i) => (
-        <section
-          className={`section${i > 0 ? " section--stacked" : ""}`}
-          key={project.title}
-        >
+      {PROJECTS.map((project) => (
+        <section className="section section--stacked" key={project.title}>
           <div className="container">
             <Head title={project.title} client={project.client} />
             <PhotoStrip photos={project.photos} caption={project.desc} />
           </div>
         </section>
       ))}
+
+      {/* Last, after all the work that is done, as BNAB asked. */}
+      <section className="section section--alt">
+        <div className="container">
+          <h2 className="section-title">Ongoing projects</h2>
+          <div className="section-head">
+            <h3 className="subhead">{ODAWNA.title}</h3>
+            <span className="section-head__note">{ODAWNA.client}</span>
+          </div>
+          <div className="columns">
+            {ODAWNA.paragraphs.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+          </div>
+          <PhotoStrip photos={ODAWNA.photos} caption={ODAWNA.caption} />
+        </div>
+      </section>
     </>
   );
 }

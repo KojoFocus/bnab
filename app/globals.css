@@ -580,6 +580,12 @@ a {
 .section-head .section-title {
   margin-bottom: 0;
 }
+/* A named item under a section title, e.g. one project under "Ongoing". */
+.subhead {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
 .section-head__note,
 .text-link {
   font-size: 14px;
@@ -641,6 +647,18 @@ a {
 .service {
   padding-top: 16px;
   border-top: 1px solid var(--line);
+}
+/* With a photo, the photo marks the entry, so the hairline goes. */
+.service--photo {
+  padding-top: 0;
+  border-top: none;
+}
+.service--photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 14px;
 }
 .service__title {
   font-size: 16px;

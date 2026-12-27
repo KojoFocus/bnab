@@ -9,6 +9,13 @@
    in December 2026, and the office hours and the +233 24 222 2231 number,
    carried over from earlier versions of this site.
 
+   BNAB's handwritten notes on the site, also December 2026, overrule or add
+   to the brochure on: the $100M+ figure, the phone order, Odawna coming after
+   the finished work, the IT and telecom name for the technology line, cell
+   sites, and CRM and ERP software. BNAB confirmed it does every part of the
+   cell site and software work: building, supplying, installing, setting up
+   and maintaining.
+
    The old CMS (bnab-tech-website.vercel.app) is no longer a source. Its
    leaders, projects and client figures were filler. Don't copy from it. */
 
@@ -21,9 +28,10 @@
    `focus` is the CSS object-position: most of the site photos are portrait, so
    a centred crop would lose the subject.
 
-   The two `stock-` images are NOT BNAB's work. The brochure has no IT or port
-   photography, so these are Wikimedia photos under CC BY-SA 3.0, which
-   requires the credit given in PHOTO_CREDITS and shown on /privacy. `shot` is
+   The `stock-` images are NOT BNAB's work. The brochure has no telecom,
+   office or port photography, so these come from Wikimedia Commons under the
+   licences in PHOTO_CREDITS, which /privacy shows; the CC ones require that
+   credit. Their alt is empty so nothing presents them as BNAB's. `shot` is
    the brief for the photograph that replaces each one; when it does, drop the
    credit too. */
 
@@ -103,30 +111,85 @@ export const PHOTOS = {
     alt: "Aerial photograph of Odawna, Accra",
   },
 
-  dataCentre: {
-    src: "/photos/stock-server-racks.jpg",
+  cellSite: {
+    src: "/photos/stock-cell-site.jpg",
     alt: "",
-    shot: "BNAB engineers installing or configuring equipment on a real job. Subject in the right third, window light.",
+    focus: "55% 40%",
+    shot: "A cell site BNAB built or maintains, mast and antennas in frame, ideally with a BNAB engineer at work. Subject in the right third.",
+  },
+  office: {
+    src: "/photos/stock-office-meeting.jpg",
+    alt: "",
+    focus: "75% 75%",
+    shot: "BNAB's own team round a table at the Adjiringanor office, mid-meeting. Subject in the right third, window light.",
   },
   portTerminal: {
     src: "/photos/stock-container-terminal.jpg",
     alt: "",
     shot: "BNAB's own dock crew at work. Subject in the right third, overcast light, safety gear on.",
   },
+  /* The four Port Services tiles, all from one shoot so they sit together. */
+  portDockCrew: {
+    src: "/photos/stock-port-dock-crew.jpg",
+    alt: "",
+    shot: "A BNAB dock crew on the quay, in safety gear.",
+  },
+  portCargo: {
+    src: "/photos/stock-port-cargo.jpg",
+    alt: "",
+    shot: "A BNAB crew handling cargo alongside a ship.",
+  },
+  portSupervisors: {
+    src: "/photos/stock-port-supervisors.jpg",
+    alt: "",
+    shot: "A BNAB supervisor going over the plan with a crew.",
+  },
+  portYard: {
+    src: "/photos/stock-port-yard.jpg",
+    alt: "",
+    shot: "A BNAB crew in full safety gear at work on the terminal.",
+  },
 };
+
+const CC_BY_2 = { name: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0" };
+const CC_BY_SA_3 = { name: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0" };
+const CC_BY_SA_4 = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0" };
+/* Public domain needs no credit, but the Kenyan ministry asks for one. */
+const PUBLIC_DOMAIN = { name: "public domain" };
+const MEAACT = "MEAACT photo / Stuart Price";
+const mombasa = (n) => ({
+  title: `Mombasa Port, 31 July 2015 (${n})`,
+  author: MEAACT,
+  source: `https://commons.wikimedia.org/wiki/File:2015_07_31_Mombasa_Port_JPEG_RESIZED_${n}.jpg`,
+  license: PUBLIC_DOMAIN,
+});
 
 export const PHOTO_CREDITS = [
   {
-    title: "BalticServers data center",
-    author: "BalticServers.com",
-    source: "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    title: "10 Technological Advantages of Masts for a Nation",
+    author: "Director Mtonga Kenya",
+    source:
+      "https://commons.wikimedia.org/wiki/File:10_Technological_Advantages_of_Masts_for_a_Nation.jpg",
+    license: CC_BY_SA_4,
+  },
+  {
+    title: "Wocintech (microsoft) - 241",
+    author: "WOCinTech Chat",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_241_(25392499753).jpg",
+    license: CC_BY_2,
   },
   {
     title: "Containerterminal in Tema, Ghana",
     author: "SteKrueBe",
     source:
       "https://commons.wikimedia.org/wiki/File:Containerterminal_in_Tema,_Ghana.jpg",
+    license: CC_BY_SA_3,
   },
+  mombasa("0019"),
+  mombasa("0020"),
+  mombasa("0030"),
+  mombasa("0036"),
 ];
 
 /* Spread onto an <img>. Pass alt="" after it where the photo is decorative. */
@@ -142,8 +205,9 @@ export const COMPANY = {
   founded: 2008,
   email: "info@bnabgh.com",
   salesEmail: "sales@bnabgh.com",
-  /* Office line first: it is the one shown where there is room for only one. */
-  phones: ["+233 30 250 7641", "+233 24 111 1122", "+233 24 222 2231"],
+  /* In BNAB's order. The first is the one shown where there is room for only
+     one, such as the footer; the office landline goes last. */
+  phones: ["+233 24 111 1122", "+233 24 222 2231", "+233 30 250 7641"],
   addressLines: [
     "BNAB Ghana Ltd",
     "26 Nii Ashong Mlitse Avenue",
@@ -173,7 +237,7 @@ export const ABOUT = {
 
 export const STATS = [
   { label: "Year we started", value: String(COMPANY.founded) },
-  { label: "Value of completed projects", value: "$50M+" },
+  { label: "Value of completed projects", value: "$100M+" },
   { label: "Years of combined leadership experience", value: "100+" },
 ];
 
@@ -277,24 +341,24 @@ export const LINES = [
   {
     label: "Technology",
     slug: "technology",
-    tagline: "IT and network services",
-    detail: "Equipment, networks, support and advice",
-    photo: "dataCentre",
+    tagline: "IT and telecom services",
+    detail: "Cell sites, networks, software, support and advice",
+    photo: "cellSite",
     intro:
-      "Much of our leadership came from telecoms, at British Telecom, MTN, Vodafone, Zain and TIGO. That is the experience behind our IT work.",
-    cta: "Need a network, equipment or support?",
+      "Much of our leadership came from telecoms, at British Telecom, MTN, Vodafone, Zain and TIGO. That is the experience behind our IT and telecom work.",
+    cta: "Need a cell site, a network or software?",
     services: [
       {
-        title: "Networks",
-        desc: "IT infrastructure and networks, installed, configured and maintained.",
+        title: "Cell sites and networks",
+        desc: "Cell sites and IT networks, built, equipped, installed and maintained.",
+      },
+      {
+        title: "Software",
+        desc: "CRM, ERP and other business software, built or supplied, set up and supported.",
       },
       {
         title: "Support",
         desc: "Help with hardware and software when something stops working.",
-      },
-      {
-        title: "Equipment",
-        desc: "Technology equipment, sourced and supplied.",
       },
       {
         title: "Advice",
@@ -315,18 +379,22 @@ export const LINES = [
       {
         title: "Dock labour",
         desc: "Dock workers, supplied and deployed where the operation needs them.",
+        photo: "portDockCrew",
       },
       {
         title: "Cargo handling",
         desc: "Crews to help handle cargo and support related port operations.",
+        photo: "portCargo",
       },
       {
         title: "Supervision",
         desc: "Coordination, supervision and attendance for the whole crew.",
+        photo: "portSupervisors",
       },
       {
         title: "Safety",
         desc: "Support with health and safety, and with meeting port requirements.",
+        photo: "portYard",
       },
     ],
   },
@@ -334,10 +402,10 @@ export const LINES = [
     label: "Consulting",
     slug: "consulting",
     tagline: "Project management and training",
-    detail: "For building, road and market construction",
-    photo: "trunkGrader",
+    detail: "For construction and technology projects",
+    photo: "office",
     intro:
-      "We help clients plan and run construction projects, and we train the people who work on them.",
+      "We help clients plan and run construction and technology projects, and we train the people who work on them.",
     cta: "Want help running a project?",
     services: [
       {
@@ -378,17 +446,15 @@ export const NAV_COMPANY = [
 /* ---------- projects ----------
 
    The brochure gives no dates or contract values, so none are shown. It marks
-   the four CONTRACTS as completed and Odawna as ongoing; the rest it lists
-   without a status. Place names are as printed, except Mumford, which the
-   brochure misspells "Mamford". "Abrema" is unconfirmed. */
+   the four CONTRACTS as completed; the rest it lists without a status. Place
+   names are as printed; BNAB confirmed Mamford and Agona Abrema in December
+   2026.
+
+   PROJECTS is work done; the homepage shows the first three. Odawna is still
+   ongoing, and BNAB wants it after the finished work, so it is kept apart in
+   ODAWNA and shown last on /projects. */
 
 export const PROJECTS = [
-  {
-    title: "Odawna Market Regeneration",
-    client: "Accra · Ongoing",
-    desc: "A public-private partnership to turn Odawna Market into a modern and safe place to trade.",
-    photos: ["odawnaFrontage"],
-  },
   {
     title: "Swedru Pothole Patching",
     client: "Department of Urban Roads",
@@ -412,7 +478,7 @@ export const PROJECTS = [
 export const CONTRACTS = [
   {
     client: "Ghana Highway Authority",
-    location: "Ankamu, Mumford, Hweda",
+    location: "Ankamu, Mamford, Hweda",
     scope: "Highway construction and rehabilitation",
   },
   {
@@ -434,7 +500,7 @@ export const CONTRACTS = [
 
 export const ODAWNA = {
   title: "Odawna Market Regeneration",
-  client: "Accra · Ongoing",
+  client: "Accra",
   paragraphs: [
     "Odawna Market is near Kwame Nkrumah Circle in Accra. BNAB is working on its regeneration through a public-private partnership, with the Korle Klottey Municipal Assembly as the main partner. Final approval and signing took a few years of work with the Assembly, the Regional Coordinating Council, the ministries responsible for finance and local government, and the Attorney-General's Department.",
     "The plan covers modern stalls and commercial space, better drainage, sanitation and waste management, parking and storage, walkways accessible to disabled people, ICT systems to help run the market, and its long-term maintenance.",

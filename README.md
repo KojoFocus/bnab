@@ -19,7 +19,7 @@ app/
   technology/        /technology       line page
   port-services/     /port-services    line page
   consulting/        /consulting       line page (project management, training)
-  projects/          /projects         Odawna, road contracts, photo record
+  projects/          /projects         road contracts, photo record, ongoing (Odawna)
   about/             /about            about, mission, values, leadership
   contact/           /contact          office, post, email, phone, hours
   privacy/           /privacy          privacy note and photo credits
@@ -39,7 +39,7 @@ components/
   Footer.js, Brand.js, icons.js
 public/
   bnab_logo.png   the logo
-  photos/         BNAB's photographs, plus two stock- images
+  photos/         BNAB's photographs, plus stock- images for the gaps
 ```
 
 ## Design tokens
@@ -159,14 +159,18 @@ The old CMS (`bnab-tech-website.vercel.app`) is **no longer a source**. Its
 leaders (Jane Doe, John Smith, Alice Johnson), its twelve projects and its
 client and success-rate figures were filler.
 
+BNAB confirmed in December 2026: **Mamford** and **Agona Abrema** are spelled
+as the brochure prints them, Odawna is **ongoing**, and BNAB does every part of
+the cell site and CRM/ERP work (building, supplying, installing, maintaining).
+
 ### Worth confirming with BNAB
 
-- **"Effutu Agona Abrema"**, the Feeder Roads contract, is printed without
-  punctuation and "Abrema" couldn't be confirmed. It may be Agona Abrem.
-- Two brochure spellings were corrected: "Mamford" to **Mumford**, and "Ghana
-  Highways Authority" to **Ghana Highway Authority**.
+- The brochure's "Ghana Highways Authority" was corrected to **Ghana Highway
+  Authority**.
 - The mission and vision on /about are plainer versions of the brochure's
   statements, not the official wording.
+- The office hours and the +233 24 222 2231 number, carried over from the old
+  site.
 
 ## Photography
 
@@ -175,13 +179,17 @@ They are about 720px wide (the Odawna design visuals about 450px), which is
 enough for the layout but soft on high-density screens. Replace them with the
 originals under the same file names when available.
 
-Two stock photographs remain, the server racks on Technology and the container
-terminal on Port Services, because the brochure has none of either. They are
-CC BY-SA 3.0 and credited on /privacy; drop the credit when they are replaced.
+The brochure has no telecom, office or port photography, so the `stock-`
+images fill those gaps: the cell site on Technology, the office meeting on
+Consulting, and the container terminal and four Mombasa Port shots on Port
+Services. They come from Wikimedia Commons and are credited on /privacy
+under their own licences. Each has a `shot` brief in `content.js` for the BNAB
+photograph that should replace it; drop the credit when it does.
 
 ## Still to do
 
-- Photographs of IT and port work, and the original files for the rest.
+- BNAB's own photographs of cell sites, their office and port crews, and the
+  original files for the rest.
 - Social accounts: add them to `SOCIAL` in `content.js` and the footer icons
   appear.
 - BNAB should read /privacy before launch. It says the site has no forms,
