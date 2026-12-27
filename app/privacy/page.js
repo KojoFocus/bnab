@@ -1,9 +1,9 @@
-import { COMPANY, PHOTO_CREDITS } from "@/components/content";
+import { COMPANY } from "@/components/content";
 
 export const metadata = {
   title: "Privacy",
   description:
-    "What this website collects, what happens when you contact BNAB Ghana Ltd, and photo credits.",
+    "What this website collects and what happens when you contact BNAB Ghana Ltd.",
 };
 
 export default function PrivacyPage() {
@@ -36,25 +36,6 @@ export default function PrivacyPage() {
           Write to <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or to{" "}
           {COMPANY.legalName}, {COMPANY.postalLines.join(", ")}.
         </p>
-
-        <h2 id="photo-credits">Photo credits</h2>
-        <p>
-          Most photographs on this site are BNAB&apos;s own. These are not.
-          They are used under the licence given, and have been resized and
-          cropped. The colour of the mast photograph has also been softened.
-        </p>
-        <ul>
-          {PHOTO_CREDITS.map(({ source, title, author, license }) => (
-            <li key={source}>
-              <a href={source}>{title}</a> by {author},{" "}
-              {license.url ? (
-                <a href={license.url}>{license.name}</a>
-              ) : (
-                license.name
-              )}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

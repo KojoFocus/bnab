@@ -28,12 +28,12 @@
    `focus` is the CSS object-position: most of the site photos are portrait, so
    a centred crop would lose the subject.
 
-   The `stock-` images are NOT BNAB's work. The brochure has no telecom,
-   office or port photography, so these come from Wikimedia Commons under the
-   licences in PHOTO_CREDITS, which /privacy shows; the CC ones require that
-   credit. Their alt is empty so nothing presents them as BNAB's. `shot` is
-   the brief for the photograph that replaces each one; when it does, drop the
-   credit too. */
+   The `ai-` images are NOT photographs of BNAB's work. The brochure has no
+   telecom, office or port photography, so in December 2026 BNAB had these
+   generated with Google's Nano Banana to stand in. BNAB chose not to note
+   that on /privacy for now. Their alt is empty so nothing presents them as
+   BNAB's sites or staff. `shot` is the brief for the real photograph that
+   should replace each one. */
 
 export const PHOTOS = {
   swedruJunction: {
@@ -112,85 +112,45 @@ export const PHOTOS = {
   },
 
   cellSite: {
-    src: "/photos/stock-cell-site.jpg",
+    src: "/photos/ai-cell-site.jpg",
     alt: "",
-    focus: "55% 40%",
+    focus: "65% 60%",
     shot: "A cell site BNAB built or maintains, mast and antennas in frame, ideally with a BNAB engineer at work. Subject in the right third.",
   },
   office: {
-    src: "/photos/stock-office-meeting.jpg",
+    src: "/photos/ai-office-meeting.jpg",
     alt: "",
-    focus: "75% 75%",
+    focus: "55% 60%",
     shot: "BNAB's own team round a table at the Adjiringanor office, mid-meeting. Subject in the right third, window light.",
   },
   portTerminal: {
-    src: "/photos/stock-container-terminal.jpg",
+    src: "/photos/ai-port-terminal.jpg",
     alt: "",
+    focus: "60% 60%",
     shot: "BNAB's own dock crew at work. Subject in the right third, overcast light, safety gear on.",
   },
-  /* The four Port Services tiles, all from one shoot so they sit together. */
+  /* The four Port Services tiles, generated as one set so they sit together. */
   portDockCrew: {
-    src: "/photos/stock-port-dock-crew.jpg",
+    src: "/photos/ai-port-dock-crew.jpg",
     alt: "",
     shot: "A BNAB dock crew on the quay, in safety gear.",
   },
   portCargo: {
-    src: "/photos/stock-port-cargo.jpg",
+    src: "/photos/ai-port-cargo.jpg",
     alt: "",
     shot: "A BNAB crew handling cargo alongside a ship.",
   },
   portSupervisors: {
-    src: "/photos/stock-port-supervisors.jpg",
+    src: "/photos/ai-port-supervisors.jpg",
     alt: "",
     shot: "A BNAB supervisor going over the plan with a crew.",
   },
-  portYard: {
-    src: "/photos/stock-port-yard.jpg",
+  portSafety: {
+    src: "/photos/ai-port-safety.jpg",
     alt: "",
-    shot: "A BNAB crew in full safety gear at work on the terminal.",
+    shot: "A BNAB crew at a safety briefing before a shift, in full safety gear.",
   },
 };
-
-const CC_BY_2 = { name: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0" };
-const CC_BY_SA_3 = { name: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0" };
-const CC_BY_SA_4 = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0" };
-/* Public domain needs no credit, but the Kenyan ministry asks for one. */
-const PUBLIC_DOMAIN = { name: "public domain" };
-const MEAACT = "MEAACT photo / Stuart Price";
-const mombasa = (n) => ({
-  title: `Mombasa Port, 31 July 2015 (${n})`,
-  author: MEAACT,
-  source: `https://commons.wikimedia.org/wiki/File:2015_07_31_Mombasa_Port_JPEG_RESIZED_${n}.jpg`,
-  license: PUBLIC_DOMAIN,
-});
-
-export const PHOTO_CREDITS = [
-  {
-    title: "10 Technological Advantages of Masts for a Nation",
-    author: "Director Mtonga Kenya",
-    source:
-      "https://commons.wikimedia.org/wiki/File:10_Technological_Advantages_of_Masts_for_a_Nation.jpg",
-    license: CC_BY_SA_4,
-  },
-  {
-    title: "Wocintech (microsoft) - 241",
-    author: "WOCinTech Chat",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Wocintech_(microsoft)_-_241_(25392499753).jpg",
-    license: CC_BY_2,
-  },
-  {
-    title: "Containerterminal in Tema, Ghana",
-    author: "SteKrueBe",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Containerterminal_in_Tema,_Ghana.jpg",
-    license: CC_BY_SA_3,
-  },
-  mombasa("0019"),
-  mombasa("0020"),
-  mombasa("0030"),
-  mombasa("0036"),
-];
 
 /* Spread onto an <img>. Pass alt="" after it where the photo is decorative. */
 export const photo = (key) => {
@@ -394,7 +354,7 @@ export const LINES = [
       {
         title: "Safety",
         desc: "Support with health and safety, and with meeting port requirements.",
-        photo: "portYard",
+        photo: "portSafety",
       },
     ],
   },

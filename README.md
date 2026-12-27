@@ -22,10 +22,10 @@ app/
   projects/          /projects         road contracts, photo record, upcoming (Odawna)
   about/             /about            about, mission, values, leadership
   contact/           /contact          office, post, email, phone, hours
-  privacy/           /privacy          privacy note and photo credits
+  privacy/           /privacy          privacy note
   fonts/             Inter, bundled
 components/
-  content.js      all copy, photo references and credits
+  content.js      all copy and photo references
   Nav.js          seven links; a drawer below 1025px
   Hero.js         four-slide carousel, one per service line
   Featured.js     the four service lines on the homepage
@@ -39,7 +39,7 @@ components/
   Footer.js, Brand.js, icons.js
 public/
   bnab_logo.png   the logo
-  photos/         BNAB's photographs, plus stock- images for the gaps
+  photos/         BNAB's photographs, plus ai- images for the gaps
 ```
 
 ## Design tokens
@@ -179,12 +179,13 @@ They are about 720px wide (the Odawna design visuals about 450px), which is
 enough for the layout but soft on high-density screens. Replace them with the
 originals under the same file names when available.
 
-The brochure has no telecom, office or port photography, so the `stock-`
-images fill those gaps: the cell site on Technology, the office meeting on
-Consulting, and the container terminal and four Mombasa Port shots on Port
-Services. They come from Wikimedia Commons and are credited on /privacy
-under their own licences. Each has a `shot` brief in `content.js` for the BNAB
-photograph that should replace it; drop the credit when it does.
+The brochure has no telecom, office or port photography, so the `ai-` images
+fill those gaps: the cell site on Technology, the office meeting on
+Consulting, and the port terminal and four crew scenes on Port Services. BNAB
+had them generated with Google's Nano Banana in December 2026; for now the
+site doesn't say so. Each has a `shot` brief in `content.js` for the BNAB
+photograph that should replace it. Never use generated images for the
+project record.
 
 ## Still to do
 
